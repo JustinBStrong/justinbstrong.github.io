@@ -3,11 +3,11 @@ import {OrbitControls} from './vendor/OrbitControls.js'
 import {GLTFLoader} from './vendor/GLTFLoader.js'
 
 const $=id=>document.getElementById(id),v=(...a)=>new T.Vector3(...a)
-const coral='#ff8361',mint='#75d6bd',ice='#8cbeeb'
+const coral='#e95232',mint='#149b89',ice='#327bce'
 const mat=(color,options={})=>new T.MeshStandardMaterial({color,roughness:.65,side:T.DoubleSide,...options})
 const arr=async id=>{const res=await fetch('./assets/'+id+'.json');if(!res.ok)throw Error('Unable to load '+id);return res.json()}
 function add(parent,geo,m){const mesh=new T.Mesh(geo,m);parent.add(mesh);return mesh}
-function boneMaterial(id){return mat(id==='scapula'?'#55c9a8':id==='clavicle'?'#edd9b8':'#e3dccb')}
+function boneMaterial(id){return mat(id==='scapula'?'#1ba58e':id==='clavicle'?'#d4b47e':'#d6c4a5')}
 function opacity(material,x){
  material.opacity=x
  if(material.transparent!==(x<1)){material.transparent=x<1;material.depthWrite=x>=1;material.needsUpdate=true}
@@ -47,21 +47,41 @@ function lineMesh(parent,color,radius){
  }
  return mesh
 }
+// The pinned Three.js controls use page coordinates for touches but the
+// cursor zoom expects viewport coordinates. Keep the pinch centered after a scroll.
+export class ModelControls extends OrbitControls {
+ _handleTouchMoveDollyPan(event){
+  super._handleTouchMoveDollyPan(event)
+  this._updateZoomParameters(this._panEnd.x+event.clientX-event.pageX,
+                             this._panEnd.y+event.clientY-event.pageY)
+ }
+ // A wheel notch should make a visible change, without a large jump on a trackpad.
+ _getZoomScale(delta){return Math.exp(-Math.min(.25,Math.abs(delta)*.00132))}
+}
 export class Viewer{
  constructor(){
   this.host=$('viewport')
   this.renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
   this.renderer.setPixelRatio(Math.min(2,devicePixelRatio));this.host.prepend(this.renderer.domElement)
   this.scene=new T.Scene();this.camera=new T.OrthographicCamera(-1,1,1,-1,.01,20)
-  this.controls=new OrbitControls(this.camera,this.renderer.domElement)
-  Object.assign(this.controls,{minZoom:.48,maxZoom:12,screenSpacePanning:true,rotateSpeed:.69,zoomSpeed:1.13})
+  this.controls=new ModelControls(this.camera,this.renderer.domElement)
+  Object.assign(this.controls,{minZoom:.5,maxZoom:8,zoomToCursor:true,screenSpacePanning:true,rotateSpeed:.51,zoomSpeed:1})
   this.scene.add(new T.HemisphereLight(0xfff7ef,0xa5bdcb,1.15))
   this.scene.add(this.camera)
   for(const [x,y,z,col,intensity] of [[-2,4,3,0xffefdb,2.05],[2,1,-3,0xa6daff,2.1],[4,-1,2,0xffeee2,.54]]){
    const light=new T.DirectionalLight(col,intensity);light.position.set(x,y,z);this.camera.add(light)
   }
-  this.controls.addEventListener('change',()=>{this.dirty=true})
-  this.controls.addEventListener('start',()=>{document.querySelectorAll('[data-view]').forEach(e=>e.setAttribute('aria-pressed','false'))})
+  this.controls.addEventListener('change',()=>{
+   this.dirty=true
+   this.updateZoom()
+   if(this.presetRotation&&this.camera.quaternion.angleTo(this.presetRotation)>.001){
+    this.presetRotation=null
+    document.querySelectorAll('[data-view]').forEach(e=>e.setAttribute('aria-pressed','false'))
+   }
+  })
+  // Direct manipulation always takes priority over the preset zoom target.
+  this.controls.addEventListener('start',()=>{this.presetCenter=null})
+  this.bindFocusGesture()
   this.root=new T.Group();this.scene.add(this.root)
   this.cache=new Map();this.markers=true;this.compare=false;this.close=false;this.side='right';this.selection=-1
   this.labels=[0,1].map((i)=>{
@@ -69,6 +89,74 @@ export class Viewer{
    $('pins').append(el);return el
   })
   this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(this.host)
+ }
+ setDragMode(pan){
+  this.controls.mouseButtons.LEFT=pan?T.MOUSE.PAN:T.MOUSE.ROTATE
+  this.controls.touches.ONE=pan?T.TOUCH.PAN:T.TOUCH.ROTATE
+  this.host.classList.toggle('panning',pan)
+ }
+ updateZoom(){
+  const value=this.camera.zoom
+  if(this.lastZoom===value)return
+  this.lastZoom=value
+  this.onZoom?.(value)
+ }
+ setZoom(value){
+  const cam=this.camera
+  cam.zoom=T.MathUtils.clamp(value,this.controls.minZoom,this.controls.maxZoom)
+  cam.updateProjectionMatrix()
+  this.updateZoom()
+  this.dirty=true
+ }
+ toolbarZoom(value){
+  this.setZoom(value)
+  if(!this.presetCenter)return
+  const z=this.camera.zoom
+  if(z<=1)this.zoomFocus=null
+  if(z>1&&!this.zoomFocus){
+   // Anchor once so the animation can keep moving relative to the camera.
+   const blade=this.config?.blade&&this.landmark(0)
+   const muscle=this.config?.sa&&this.landmark(1)
+   this.zoomFocus=blade&&muscle?blade.lerp(muscle,.38):blade||muscle||this.presetCenter
+  }
+  const target=this.presetCenter.clone()
+  if(z>1)target.lerp(this.zoomFocus,1-1/Math.pow(z,1.75))
+  this.camera.position.add(target.clone().sub(this.controls.target))
+  this.controls.target.copy(target)
+  this.controls.update()
+ }
+ focusAt(x,y){
+  if(!this.ready)return
+  const r=this.renderer.domElement.getBoundingClientRect(),cam=this.camera
+  cam.updateMatrixWorld()
+  // Translate in the view plane, preserving the camera angle and orbit distance.
+  const point=v((x-r.left)*2/r.width-1,1-(y-r.top)*2/r.height,0).unproject(cam)
+  this.setZoom(cam.zoom*2)
+  const offset=point.sub(v(0,.09,0).unproject(cam))
+  this.controls.target.add(offset)
+  cam.position.add(offset)
+  this.controls.update()
+ }
+ bindFocusGesture(){
+  const canvas=this.renderer.domElement
+  let start=null,tap=null
+  canvas.addEventListener('pointerdown',e=>{
+   this.host.focus({preventScroll:true})
+   if(!e.isPrimary||e.button!==0){start=tap=null;return}
+   start={x:e.clientX,y:e.clientY,at:e.timeStamp}
+  })
+  canvas.addEventListener('pointercancel',()=>{start=tap=null})
+  canvas.addEventListener('pointermove',e=>{
+   if(start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>7)start=tap=null
+  })
+  canvas.addEventListener('pointerup',e=>{
+   if(!start||e.timeStamp-start.at>350){start=tap=null;return}
+   if(tap&&start.at-tap.at<360&&Math.hypot(start.x-tap.x,start.y-tap.y)<24){
+    this.focusAt(e.clientX,e.clientY)
+    tap=null
+   }else tap=start
+   start=null
+  })
  }
  async request(id){
   if(!this.cache.has(id))this.cache.set(id,id==='anatomy'?new GLTFLoader().loadAsync('./assets/anatomy.glb'):arr(id))
@@ -97,7 +185,7 @@ export class Viewer{
    const category=['FMA13395','FMA13396'].includes(id)?'blade':['FMA13398','FMA13399'].includes(id)?'sa':
     ['FMA23130','FMA23131','FMA13322','FMA13323'].includes(id)?'arm':/trapezius/.test(name)?'traps':/dorsi|pectoralis|subscapularis|deltoid/.test(name)?'near':'ribs'
    if(!obj.geometry.attributes.normal)obj.geometry.computeVertexNormals()
-   if(!obj.userData.styled){obj.material=mat(({sa:'#e86e54',blade:mint,near:'#be8380',traps:'#98b8db'})[category]||'#e0d8c4');obj.userData.styled=true}
+   if(!obj.userData.styled){obj.material=mat(({sa:'#dd573a',blade:mint,near:'#bb7a70',traps:'#5e94cc'})[category]||'#dac8a9');obj.userData.styled=true}
    this.items.push({mesh:obj,category,side:/left/.test(name)?'left':'right'})
   })
  }
@@ -120,7 +208,7 @@ export class Viewer{
     const category=key==='scapula'?'blade':body==='thorax'?'ribs':'arm'
     this.items.push({mesh,category})
     if(category==='blade'){
-     const outline=new T.LineSegments(new T.EdgesGeometry(geometry,32),new T.LineBasicMaterial({color:0xc1fff4,transparent:true,opacity:.23,depthTest:false}))
+     const outline=new T.LineSegments(new T.EdgesGeometry(geometry,32),new T.LineBasicMaterial({color:0x106758,transparent:true,opacity:.24,depthTest:false}))
      side.add(outline);outline.renderOrder=5;this.ghosts.push(outline)
      const track=new T.Group();side.add(track);this.tracks.push(track)
      const pts=[],bottom=geometry.attributes.position
@@ -131,11 +219,11 @@ export class Viewer{
       const [tr,,sc]=this.frames[k].b
       pts.push(tip.clone().applyQuaternion(new T.Quaternion().fromArray(sc,3)).add(v().fromArray(sc)).sub(v().fromArray(tr)).applyQuaternion(new T.Quaternion().fromArray(tr,3).invert()))
      }
-     const trail=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:'#ffda8c',transparent:true,depthTest:false,opacity:.95}))
+     const trail=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:'#e38a00',transparent:true,depthTest:false,opacity:.95}))
      trail.renderOrder=7;track.add(trail)
-     const dot=add(track,new T.SphereGeometry(.0045,12,8),new T.MeshBasicMaterial({color:'#ffdb8c',transparent:true,depthTest:false}))
+     const dot=add(track,new T.SphereGeometry(.0045,12,8),new T.MeshBasicMaterial({color:'#af5f07',transparent:true,depthTest:false}))
      dot.position.copy(pts[0]);dot.renderOrder=8
-     const current=add(rig[2],new T.SphereGeometry(.0068,16,10),new T.MeshBasicMaterial({color:'#ffda8c',transparent:true,depthTest:false}))
+     const current=add(rig[2],new T.SphereGeometry(.0068,16,10),new T.MeshBasicMaterial({color:'#e38a00',transparent:true,depthTest:false}))
      current.renderOrder=8;current.position.copy(tip)
      track.userData.dot=current
     }
@@ -193,7 +281,7 @@ export class Viewer{
     const chosen=this.selection===j,sa=j>=4
     line.set(a.p[j],b.p[j],f,chosen?1.38:1)
     const color=new T.Color(sa?coral:ice)
-    if(a.a)color.lerp(new T.Color(sa?'#ffdf90':'#d7f3ff'),Math.min(1,value*1.8))
+    if(a.a)color.lerp(new T.Color(sa?'#ff993c':'#61b9f2'),Math.min(1,value*1.8))
     if(this.plus&&sa&&phase===0)color.multiplyScalar(.57)
     if(this.selection>=0&&!chosen)color.multiplyScalar(.35)
     line.material.color.copy(color);line.material.emissive.copy(color)
@@ -226,7 +314,9 @@ export class Viewer{
   this.controls._quat.setFromUnitVectors(cam.up,v(0,1,0))
   this.controls._quatInverse.copy(this.controls._quat).invert()
   cam.position.copy(center).addScaledVector(dir,2.8);this.controls.target.copy(center)
-  cam.zoom=1;this.controls.update();this.resize()
+  this.setZoom(1);this.controls.update();this.resize()
+  this.presetRotation=cam.quaternion.clone()
+  this.presetCenter=center.clone();this.zoomFocus=null
   document.querySelectorAll('[data-view]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.view===key+''))
  }
  resize(){
@@ -241,30 +331,34 @@ export class Viewer{
   Object.assign(camera,{left:-half*w/h,right:half*w/h,top:half*.91,bottom:-half*1.09})
   camera.updateProjectionMatrix();this.dirty=true
  }
+ landmark(i){
+  if(this.atlas){
+   const category=i?'sa':'blade',sign=this.side==='left'?-1:1
+   const obj=this.items.find(x=>x.category===category&&x.mesh.visible&&(this.side!=='both'||x.side==='right'))
+   if(!obj)return null
+   if(!obj.point){
+    const p=obj.mesh.geometry.attributes.position,aim=i?v(-sign*135,-84,1193):v(-sign*110,-18,1294)
+    let min=Infinity
+    const test=v()
+    for(let j=0;j<p.count;j+=6){
+     test.fromBufferAttribute(p,j);const dist=test.distanceToSquared(aim)
+     if(dist<min){min=dist;obj.point=test.clone()}
+    }
+   }
+   return obj.mesh.localToWorld(obj.point.clone())
+  }
+  if(!i)return this.rigs[0][2].localToWorld(v(-.06,-.048,-.052))
+  const line=this.paths[0][this.selection>=4?this.selection:4]
+  return line.localToWorld(line.sample(16))
+ }
  mark(){
   const w=this.host.clientWidth,h=this.host.clientHeight
   const newLines=[]
   let previous
   for(let i=0;i<2;i++){
    const el=this.labels[i],category=i?'sa':'blade'
-   if(!this.markers||!this.config?.[category]){el.hidden=true;continue}
-   const sign=this.side==='left'?-1:1
-   let pt
-   if(this.atlas){
-    const obj=this.items.find(x=>x.category===category&&x.mesh.visible&&(this.side!=='both'||x.side==='right'))
-    if(!obj){el.hidden=true;continue}
-    const p=obj.mesh.geometry.attributes.position,aim=i?v(-sign*135,-84,1193):v(-sign*110,-18,1294)
-    let min=Infinity
-    const test=v()
-    for(let j=0;j<p.count;j+=6){
-     test.fromBufferAttribute(p,j);const dist=test.distanceToSquared(aim)
-     if(dist<min){min=dist;pt=test.clone()}
-    }
-    obj.mesh.localToWorld(pt)
-   }else if(i){
-    const line=this.paths[0][this.selection>=4?this.selection:4]
-    pt=line.localToWorld(line.sample(16))
-   }else pt=this.rigs[0][2].localToWorld(v(-.06,-.048,-.052))
+   const pt=this.markers&&this.config?.[category]&&this.landmark(i)
+   if(!pt){el.hidden=true;continue}
    pt.project(this.camera)
    const x=(pt.x+1)*w/2,y=(1-pt.y)*h/2
    if(x<0||x>w||y<0||y>h-38){el.hidden=true;continue}
@@ -275,7 +369,6 @@ export class Viewer{
    const right=x>w/2
    let ex=right?w-ew-14:14
    let ey=T.MathUtils.clamp(y+(i?32:-55),7,h-eh-53)
-   if(ex+ew>w-56&&ey<130)ex-=42
    if(Math.abs(ex+ew/2-x)<ew/2+24&&Math.abs(ey+eh/2-y)<eh+12)ey=y<h/2?y+30:y-55
    if(previous&&Math.abs(ey-previous[1])<eh+8&&Math.abs(ex-previous[0])<ew+8)ey=previous[1]+eh+8
    // Reserve the blade path legend and tool rows even after zooming.
@@ -287,8 +380,8 @@ export class Viewer{
    if(ey<4){el.hidden=true;continue}
    previous=[ex,ey]
    el.style.left=ex+'px';el.style.top=ey+'px'
-   const tx=T.MathUtils.clamp(x,ex+4,ex+ew-4),ty=ey+eh/2,col=i?coral:mint
-   newLines.push('<path d="M'+x+' '+y+' L'+tx+' '+ty+'" stroke="'+col+'" opacity=".85"/><circle cx="'+x+'" cy="'+y+'" r="3.4" fill="'+col+'" stroke="#10232d"/>')
+   const tx=T.MathUtils.clamp(x,ex+4,ex+ew-4),ty=ey+eh/2,col=i?'#b93821':'#006d60'
+   newLines.push('<path d="M'+x+' '+y+' L'+tx+' '+ty+'" stroke="'+col+'" opacity=".85"/><circle cx="'+x+'" cy="'+y+'" r="3.4" fill="'+col+'" stroke="#ffffff"/>')
   }
   $('leaders').innerHTML=newLines.join('')
  }

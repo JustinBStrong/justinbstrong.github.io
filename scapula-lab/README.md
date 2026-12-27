@@ -1,6 +1,15 @@
 # Scapula Lab
 
-An interactive guide to serratus anterior and shoulder blade movement. Visit [Scapula Lab](https://justinbstrong.github.io/scapula-lab/) on GitHub Pages. From this directory, run `python3 -m http.server 4173 --bind 127.0.0.1` to preview it locally. No build is required. The controls support a mouse or touch. Space toggles playback and the arrow keys scrub while the 3D area is focused.
+An interactive guide to serratus anterior and shoulder blade movement. Visit [Scapula Lab](https://justinbstrong.github.io/scapula-lab/) on GitHub Pages. From this directory, run `python3 -m http.server 4173 --bind 127.0.0.1` to preview it locally. No build is required. The interface always uses a light theme.
+
+## Camera controls
+
+- Choose **Rotate** or **Pan**, then drag with a mouse or one finger. Shift-drag temporarily switches modes.
+- Scroll or pinch at the point you want to enlarge. Use two fingers together to pan on a touchscreen. Double-click or double-tap a landmark to center it and zoom in.
+- The slider and − / + buttons zoom toward the scapula and serratus from a preset. After you reposition the camera they zoom around the area you chose. **Reset** restores the opening view.
+- With the model focused, P and R select the drag mode, + and − adjust zoom, and 0 resets the view. Space toggles playback and the left and right arrow keys scrub the movement.
+
+Use `node tools/camera-test.mjs` (Node 22.15 or later) to test camera math. To build an offline copy, run `python3 tools/offline.py` and open the resulting `Scapula-Lab.html` in a browser with WebGL. External video and study links still need a network connection.
 
 ## Evidence and limits
 

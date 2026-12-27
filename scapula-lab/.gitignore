@@ -6,3 +6,5 @@ opensim.log
 __pycache__/
 .venv/
 .DS_Store
+
+Scapula-Lab.html

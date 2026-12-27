@@ -2,7 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scapula Lab · Serratus anterior</title>
-<meta name="theme-color" content="#101d24">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="./style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head><body>
@@ -24,13 +25,26 @@
  </aside>
  <div id="middle">
   <div class="sceneHead"><div class="kicker" id="kicker">3D ILLUSTRATION</div><h1 id="title">Push-up plus</h1><p id="subtitle"></p><div class="sceneActions"><a id="video" class="demo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9Z"/></svg>Form video</a><button class="icon" id="expand" title="Expand or restore viewer" aria-label="Expand or restore viewer"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div>
-  <div id="viewport" tabindex="0" aria-label="Interactive anatomy model. Drag to orbit, shift-drag to pan, scroll to zoom. Use two fingers on touch screens.">
+  <div class="cameraBar" role="group" aria-label="Camera controls">
+   <div class="dragTools" role="group" aria-label="Drag mode">
+    <button id="rotateMode" aria-pressed="true" title="Drag to rotate (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.4 17A9 9 0 0 1 5.6 6L8 4M8 4H3m5 0v5m10.6-2a9 9 0 0 1-.2 11L16 20m0 0h5m-5 0v-5"/><circle cx="12" cy="12" r="3.6"/></svg>Rotate</button>
+    <button id="panMode" aria-pressed="false" title="Drag to move the model (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>Pan</button>
+   </div>
+   <div class="zoomTools">
+    <button id="zoomOut" title="Zoom out (−)" aria-label="Zoom out">−</button>
+    <input id="zoom" type="range" aria-label="Zoom" min="-1" max="3" step="0.01" value="0" aria-valuetext="100%">
+    <button id="zoomIn" title="Zoom in (+)" aria-label="Zoom in">+</button>
+    <output id="zoomValue" for="zoom" aria-live="off">100%</output>
+   </div>
+   <button id="resetView" aria-label="Reset view" title="Reset view (0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6M4 4v6h6"/></svg><span>Reset</span></button>
+  </div>
+  <div id="viewport" tabindex="0" role="group" aria-label="Interactive anatomy model" aria-describedby="hint">
    <div id="loading" role="status">Preparing 3D view…</div>
    <svg id="leaders" aria-hidden="true"></svg><div id="pins" aria-hidden="true"></div>
-   <div id="traceKey" hidden><i></i><span id="traceText"></span></div><div class="tools"><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><button id="resetView" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 0 3-6M4 4v6h6"/></svg></button></div>
+   <div id="traceKey" hidden><i></i><span id="traceText"></span></div>
    <div class="sceneOptions"><button id="labels">Labels</button><button id="compare">Start outline</button><button id="focus">Blade close-up</button></div>
   </div>
-  <div class="views"><div id="angles"></div><span id="hint">Drag to rotate · Shift-drag to pan · Scroll to zoom</span></div>
+  <div class="views"><div id="angles"></div><span id="hint"></span></div>
   <section id="player">
    <div class="playrow"><button id="play" aria-label="Play" title="Play or pause (Space)"></button><div class="scrubber"><div class="phaseRow"><span id="phaseName"></span><span class="phaseHint">Choose a phase to pause</span></div><input type="range" min="0" max="1000" value="0" id="progress" aria-label="Position in movement"></div><select aria-label="Playback speed" id="speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="1.5">1½×</option></select><button id="loop" title="Repeat movement" aria-label="Repeat movement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11V8q0-3 3-3h11l-3-3M20 13v3q0 3-3 3H6l3 3"/></svg></button></div>
    <div id="steps"></div>

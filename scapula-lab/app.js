@@ -3,7 +3,7 @@ import {exercises,studies,position} from './lessons.js'
 const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)]
 const pressed=(el,on)=>el.setAttribute('aria-pressed',String(on))
 const names=['Mid trapezius','Upper trap · blade','Lower trapezius','Upper trap · clavicle','Lower serratus','Middle serratus','Upper serratus']
-const layerNames={sa:['Serratus anterior','#ff8b6a'],blade:['Scapula','#81d8bf'],traps:['Trapezius','#91bfee'],arm:['Arms & clavicles','#efdaba'],ribs:['Ribs & spine','#d9d6c9'],near:['Nearby muscles','#bd8a86']}
+const layerNames={sa:['Serratus anterior','#e95232'],blade:['Scapula','#149b89'],traps:['Trapezius','#2464a6'],arm:['Arms & clavicles','#c6a362'],ribs:['Ribs & spine','#ae9e83'],near:['Nearby muscles','#bd8a86']}
 let mode='practice',ex='plus',trial='flx',load='01',side='right',running=false,loop=true,t=0,step=-1,token=0,view,active=exercises.plus,phases,last=0,duration,draw=true,ready=false,selected=-1
 let config={sa:true,blade:true,traps:false,arm:true,ribs:true,near:false,opacity:1}
 function rangeFill(e){e.style.setProperty('--val',100*(e.value-e.min)/(e.max-e.min)+'%')}
@@ -57,12 +57,12 @@ function guide(){
 }
 function profile(){
  const j=selected===-1?5:selected,data=view.frames
- const col=j>=4?'#ff9c79':'#91bfee'
+ const col=j>=4?'#b13a22':'#2464a6'
  const points=data.map((fr,i)=>[i*240/(data.length-1),69-fr.a[j]*65].join(',')).join(' ')
- $('profile').innerHTML='<svg viewBox="0 0 240 72" preserveAspectRatio="none"><path d="M0 69H240M0 36.5H240M0 4H240" stroke="#435863" stroke-width=".75"/><polyline points="'+points+'" stroke="'+col+'" stroke-width="2.4" fill="none"/><line id="cursor" x1="'+240*t+'" x2="'+240*t+'" y1="0" y2="72" stroke="#f5faf9"/></svg>'+names[j]+' · full trial'
+ $('profile').innerHTML='<svg viewBox="0 0 240 72" preserveAspectRatio="none"><path d="M0 69H240M0 36.5H240M0 4H240" stroke="#c7d9d8" stroke-width=".75"/><polyline points="'+points+'" stroke="'+col+'" stroke-width="2.4" fill="none"/><line id="cursor" x1="'+240*t+'" x2="'+240*t+'" y1="0" y2="72" stroke="#263e4b"/></svg>'+names[j]+' · full trial'
 }
 function research(){
- $('bars').innerHTML=[4,5,6,1,3,0,2].map(i=>'<button class="bar" data-index="'+i+'" aria-pressed="false" style="--color:'+(i>=4?'#ff9c79':'#91bfee')+'"><output></output>'+names[i]+'<span class="rail"><i></i></span></button>').join('')
+ $('bars').innerHTML=[4,5,6,1,3,0,2].map(i=>'<button class="bar" data-index="'+i+'" aria-pressed="false" style="--color:'+(i>=4?'#b13a22':'#2464a6')+'"><output></output>'+names[i]+'<span class="rail"><i></i></span></button>').join('')
  $('insight').innerHTML='<h3>Follow the blade</h3><p>'+studies[trial].text+'</p>'
  profile()
 }
@@ -157,6 +157,40 @@ function fail(err){
  $('loading').innerHTML='3D view unavailable. Check your connection and WebGL support.<button id="retry">Try again</button>'
  $('retry').onclick=()=>location.reload()
 }
+function initCamera(){
+ const zoom=$('zoom')
+ const touch=matchMedia('(pointer: coarse)')
+ const setMode=pan=>{
+  view.setDragMode(pan)
+  pressed($('rotateMode'),!pan)
+  pressed($('panMode'),pan)
+  $('hint').textContent='Drag to '+(pan?'pan':'rotate')+(touch.matches?' · Pinch to zoom · Double-tap to focus':' · Scroll to zoom · Double-click to focus')
+ }
+ $('rotateMode').onclick=()=>setMode(false)
+ $('panMode').onclick=()=>setMode(true)
+ setMode(false)
+ touch.addEventListener('change',()=>setMode($('panMode').getAttribute('aria-pressed')==='true'))
+ view.onZoom=value=>{
+  const percent=Math.round(value*100)+'%'
+  zoom.value=Math.log2(value)
+  rangeFill(zoom)
+  zoom.setAttribute('aria-valuetext',percent)
+  $('zoomValue').textContent=percent
+  $('zoomOut').disabled=value<=view.controls.minZoom
+  $('zoomIn').disabled=value>=view.controls.maxZoom
+ }
+ view.updateZoom()
+ zoom.oninput=()=>view.toolbarZoom(2**Number(zoom.value))
+ $('zoomIn').onclick=()=>view.toolbarZoom(view.camera.zoom*1.25)
+ $('zoomOut').onclick=()=>view.toolbarZoom(view.camera.zoom/1.25)
+ $('resetView').onclick=()=>{view.close=false;view.defaultCamera();options()}
+ $('middle').addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
+  const key=e.key.toLowerCase()
+  const id=({p:'panMode',r:'rotateMode','0':'resetView','+':'zoomIn','=':'zoomIn','-':'zoomOut'})[key]
+  if(id){e.preventDefault();$(id).click()}
+ })
+}
 function init(){
  menu('exercises',exercises);menu('trials',studies)
  $('info').onclick=()=>{setPlay(false);$('about').showModal()};$('close').onclick=()=>$('about').close()
@@ -171,8 +205,6 @@ function init(){
  $('labels').onclick=()=>{view.markers=!view.markers;view.dirty=true;options()}
  $('compare').onclick=()=>{view.compare=!view.compare;config.blade=true;showLayerControls();options()}
  $('focus').onclick=()=>{view.close=!view.close;view.view(view.viewKey);options()}
- $('resetView').onclick=()=>{view.close=false;view.defaultCamera();options()}
- for(const id of ['zoomIn','zoomOut'])$(id).onclick=()=>{const c=view.camera;c.zoom=Math.max(.48,Math.min(12,c.zoom*(id==='zoomIn'?1.23:1/1.23)));c.updateProjectionMatrix();view.dirty=true}
  $('layerList').onchange=e=>{config[e.target.dataset.layer]=e.target.checked;view.layers(config);options()}
  $('opacity').oninput=e=>{rangeFill(e.target);config.opacity=e.target.value/100;$('fadeVal').textContent=e.target.value+'%';view.layers(config)}
  $('resetLayers').onclick=resetLayers
@@ -195,6 +227,6 @@ function init(){
   if(mode!=='atlas'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();choose(Math.min(1,Math.max(0,t+(e.key==='ArrowRight'?.012:-.012))))}
  })
  document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlay(false)})
- try{view=new Viewer();start();requestAnimationFrame(render)}catch(err){guide();fail(err)}
+ try{view=new Viewer();initCamera();start();requestAnimationFrame(render)}catch(err){guide();fail(err)}
 }
 init()
