@@ -1,0 +1,8 @@
+tools/rmr-solver/
+tools/atlas/original-stl/
+tools/atlas/*.json
+tools/atlas/*.glb
+opensim.log
+__pycache__/
+.venv/
+.DS_Store

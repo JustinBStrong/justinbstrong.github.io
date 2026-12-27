@@ -1,0 +1,3352 @@
+{
+  "source_repo": "https://github.com/Kevin-Mattheus-Moerman/BodyParts3D",
+  "source_commit": "2c83c698788cff57f6317bddcf712e7acfbea7d8",
+  "meshes": [
+    {
+      "id": "BP24",
+      "name": "left costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/BP24.stl",
+      "original_size": 947184,
+      "sha256": "20cee8c685e48c0be5dc8a19c7291d226772bd509e9f58c096a52fa08312c6f8",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/BP24.stl",
+      "original_triangles": 18942,
+      "original_vertices": 9485,
+      "original_bounds": [
+        [
+          40.301998138427734,
+          -202.6790008544922,
+          1014.739990234375
+        ],
+        [
+          122.04199981689453,
+          -113.27400207519531,
+          1135.0699462890625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3262,
+      "bounds": [
+        [
+          40.289565471706915,
+          -202.6790008544922,
+          1014.738569842158
+        ],
+        [
+          122.04283120949123,
+          -113.27400207519531,
+          1135.0650707054576
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.01243266672081944,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "BP28",
+      "name": "right costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/BP28.stl",
+      "original_size": 957884,
+      "sha256": "3830b7572af7fe795f3f80d5e13a8603f6bc2f5bb8d2070d1cbce0855f9fcb64",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/BP28.stl",
+      "original_triangles": 19156,
+      "original_vertices": 9562,
+      "original_bounds": [
+        [
+          -123.98799896240234,
+          -202.73300170898438,
+          1014.8499755859375
+        ],
+        [
+          -41.543800354003906,
+          -114.3759994506836,
+          1135.1800537109375
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3236,
+      "bounds": [
+        [
+          -123.99072564638061,
+          -202.73300170898438,
+          1014.8656433406072
+        ],
+        [
+          -41.543800354003906,
+          -114.39564666717241,
+          1135.1800537109375
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.019647216488820618,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA10014",
+      "name": "ninth thoracic vertebra",
+      "path": "assets/BodyParts3D_data/stl/FMA10014.stl",
+      "original_size": 564384,
+      "sha256": "9b44be02a7fc5a136a79d77bbbaa8d7c1642df160b281a8a7220f338db954d2f",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA10014.stl",
+      "original_triangles": 11286,
+      "original_vertices": 5643,
+      "original_bounds": [
+        [
+          -35.6068000793457,
+          -77.75080108642578,
+          1149.010009765625
+        ],
+        [
+          33.09629821777344,
+          -4.399539947509766,
+          1203.8399658203125
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3250,
+      "bounds": [
+        [
+          -35.616395891037044,
+          -77.75925813519298,
+          1148.9971397258716
+        ],
+        [
+          33.10432028616714,
+          -4.387865391333723,
+          1203.8299560546875
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.012870039753352103,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA10037",
+      "name": "tenth thoracic vertebra",
+      "path": "assets/BodyParts3D_data/stl/FMA10037.stl",
+      "original_size": 596484,
+      "sha256": "a7453a5baca48e378e8bdbdfd1cf3733e9a84445f7139e43605b5997f29c7083",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA10037.stl",
+      "original_triangles": 11928,
+      "original_vertices": 5964,
+      "original_bounds": [
+        [
+          -37.0182991027832,
+          -84.12090301513672,
+          1117.739990234375
+        ],
+        [
+          33.33409881591797,
+          -8.670570373535156,
+          1175.1700439453125
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3250,
+      "bounds": [
+        [
+          -37.03350418170334,
+          -84.16177486880039,
+          1117.7109196828642
+        ],
+        [
+          33.34816482743008,
+          -8.677570247190582,
+          1175.1700439453125
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.040871853663674074,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA10059",
+      "name": "eleventh thoracic vertebra",
+      "path": "assets/BodyParts3D_data/stl/FMA10059.stl",
+      "original_size": 282684,
+      "sha256": "fbdbd603ced5d3e0cb29597deb56bd2e84788228d1cb2c8b056f9709b23759cd",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA10059.stl",
+      "original_triangles": 5652,
+      "original_vertices": 2826,
+      "original_bounds": [
+        [
+          -28.72170066833496,
+          -92.6094970703125,
+          1092.4300537109375
+        ],
+        [
+          26.192800521850586,
+          -16.055099487304688,
+          1145.75
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 5652,
+      "vertices": 2826,
+      "bounds": [
+        [
+          -28.72170066833496,
+          -92.6094970703125,
+          1092.4300537109375
+        ],
+        [
+          26.192800521850586,
+          -16.055099487304688,
+          1145.75
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA10081",
+      "name": "twelfth thoracic vertebra",
+      "path": "assets/BodyParts3D_data/stl/FMA10081.stl",
+      "original_size": 301984,
+      "sha256": "a5c83982e93be05165e2aa51eb2ae9abcd92b6bfbb9abb076bca29aa17ecad74",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA10081.stl",
+      "original_triangles": 6038,
+      "original_vertices": 3019,
+      "original_bounds": [
+        [
+          -23.259300231933594,
+          -101.49199676513672,
+          1063.31005859375
+        ],
+        [
+          22.00950050354004,
+          -23.132299423217773,
+          1116.1199951171875
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6038,
+      "vertices": 3019,
+      "bounds": [
+        [
+          -23.259300231933594,
+          -101.49199676513672,
+          1063.31005859375
+        ],
+        [
+          22.00950050354004,
+          -23.132299423217773,
+          1116.1199951171875
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA13322",
+      "name": "right clavicle",
+      "path": "assets/BodyParts3D_data/stl/FMA13322.stl",
+      "original_size": 255684,
+      "sha256": "f340050375ea4397a85082fb7bd68ea553d52f4718656599804ecf8f4c7768be",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA13322.stl",
+      "original_triangles": 5112,
+      "original_vertices": 2558,
+      "original_bounds": [
+        [
+          -150.0330047607422,
+          -146.76600646972656,
+          1331.760009765625
+        ],
+        [
+          -11.443900108337402,
+          -47.223899841308594,
+          1366.8599853515625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 5112,
+      "vertices": 2558,
+      "bounds": [
+        [
+          -150.0330047607422,
+          -146.76600646972656,
+          1331.760009765625
+        ],
+        [
+          -11.443900108337402,
+          -47.223899841308594,
+          1366.8599853515625
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA13323",
+      "name": "left clavicle",
+      "path": "assets/BodyParts3D_data/stl/FMA13323.stl",
+      "original_size": 257084,
+      "sha256": "ec68d362926061c62c2b7493fb6554941d78250f27ecdf744375659050bdc7ee",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA13323.stl",
+      "original_triangles": 5140,
+      "original_vertices": 2572,
+      "original_bounds": [
+        [
+          10.13860034942627,
+          -146.75,
+          1331.7900390625
+        ],
+        [
+          148.6959991455078,
+          -47.234901428222656,
+          1366.8399658203125
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 5140,
+      "vertices": 2572,
+      "bounds": [
+        [
+          10.13860034942627,
+          -146.75,
+          1331.7900390625
+        ],
+        [
+          148.6959991455078,
+          -47.234901428222656,
+          1366.8399658203125
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA13358",
+      "name": "right latissimus dorsi",
+      "path": "assets/BodyParts3D_data/stl/FMA13358.stl",
+      "original_size": 11398984,
+      "sha256": "46fbeb728109587f3bd0b99a3140c3e572e1ab28a2324f911d2ee4e4a07197d5",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA13358.stl",
+      "original_triangles": 227978,
+      "original_vertices": 113929,
+      "original_bounds": [
+        [
+          -179.51499938964844,
+          -81.11949920654297,
+          888.8460083007812
+        ],
+        [
+          1.5492199659347534,
+          18.32270050048828,
+          1286.18994140625
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 63832,
+      "vertices": 31855,
+      "bounds": [
+        [
+          -179.53680524516878,
+          -81.12208290393532,
+          888.8439497456063
+        ],
+        [
+          1.6435083583714305,
+          18.349135998352665,
+          1286.1886871915467
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.09428839243667708,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA13359",
+      "name": "left latissimus dorsi",
+      "path": "assets/BodyParts3D_data/stl/FMA13359.stl",
+      "original_size": 11369584,
+      "sha256": "2759c014517102c690b36e2962f808f39b3dd9a9e01f1ae2c0d38b10cabd7341",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA13359.stl",
+      "original_triangles": 227390,
+      "original_vertices": 113702,
+      "original_bounds": [
+        [
+          -0.9229609966278076,
+          -81.33360290527344,
+          888.8460083007812
+        ],
+        [
+          178.8179931640625,
+          18.32270050048828,
+          1286.1600341796875
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 63668,
+      "vertices": 31842,
+      "bounds": [
+        [
+          -0.9412229431476804,
+          -81.27238790039533,
+          888.8329171599412
+        ],
+        [
+          178.8227665634092,
+          18.294884029214412,
+          1286.166722438869
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.06121500487810749,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA13395",
+      "name": "right scapula",
+      "path": "assets/BodyParts3D_data/stl/FMA13395.stl",
+      "original_size": 5662884,
+      "sha256": "c0a3afd469db1fec9527bb81ec1f0956876d3d64d3acbf3a083619d4e7ce297b",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA13395.stl",
+      "original_triangles": 113256,
+      "original_vertices": 56630,
+      "original_bounds": [
+        [
+          -168.68499755859375,
+          -99.07630157470703,
+          1201.5
+        ],
+        [
+          -59.31779861450195,
+          11.351699829101562,
+          1359.8499755859375
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 31710,
+      "vertices": 15857,
+      "bounds": [
+        [
+          -168.69094049395366,
+          -99.07480348222882,
+          1201.494385572556
+        ],
+        [
+          -59.31506473273256,
+          11.353303628741655,
+          1359.8552810353965
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0059429353599114165,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA13396",
+      "name": "left scapula",
+      "path": "assets/BodyParts3D_data/stl/FMA13396.stl",
+      "original_size": 6090884,
+      "sha256": "104b7749a10794987535c539d6c412b9b9afb3fd1819bdf5911ab1852f07a425",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA13396.stl",
+      "original_triangles": 121816,
+      "original_vertices": 60910,
+      "original_bounds": [
+        [
+          58.00849914550781,
+          -99.07839965820312,
+          1201.510009765625
+        ],
+        [
+          167.37399291992188,
+          11.350099563598633,
+          1359.8499755859375
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 34108,
+      "vertices": 17056,
+      "bounds": [
+        [
+          58.00934618812096,
+          -99.08887183106062,
+          1201.5114045529317
+        ],
+        [
+          167.37438470801925,
+          11.355398023733773,
+          1359.8505424155371
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.010472172857490136,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA13398",
+      "name": "right serratus anterior",
+      "path": "assets/BodyParts3D_data/stl/FMA13398.stl",
+      "original_size": 12432084,
+      "sha256": "39b6405d1329bf2c93fc6b645dac73d60af78215dd1c48c5fe191ac166a9faeb",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA13398.stl",
+      "original_triangles": 248640,
+      "original_vertices": 124319,
+      "original_bounds": [
+        [
+          -144.52000427246094,
+          -157.63900756835938,
+          1098.3499755859375
+        ],
+        [
+          -60.8671989440918,
+          9.048439979553223,
+          1364.3499755859375
+        ]
+      ],
+      "layer": "serratus",
+      "triangles": 69618,
+      "vertices": 34807,
+      "bounds": [
+        [
+          -144.514878127855,
+          -157.64063006992464,
+          1098.3539374782586
+        ],
+        [
+          -60.85825261714981,
+          9.014250110821283,
+          1364.3499755859375
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0341898687319393,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA13399",
+      "name": "left serratus anterior",
+      "path": "assets/BodyParts3D_data/stl/FMA13399.stl",
+      "original_size": 12411784,
+      "sha256": "cae629443a29b9fe20ab1e08ece6c20ccd196b6cade94e9cb670c308f087c78d",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA13399.stl",
+      "original_triangles": 248234,
+      "original_vertices": 124111,
+      "original_bounds": [
+        [
+          59.5546989440918,
+          -157.60000610351562,
+          1098.3699951171875
+        ],
+        [
+          143.1999969482422,
+          9.0,
+          1364.31005859375
+        ]
+      ],
+      "layer": "serratus",
+      "triangles": 69504,
+      "vertices": 34747,
+      "bounds": [
+        [
+          59.53547909892418,
+          -157.6116302955058,
+          1098.397567595383
+        ],
+        [
+          143.2057553487416,
+          8.963106620666885,
+          1364.3241141441306
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.036893379333115206,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA13414",
+      "name": "right subscapularis",
+      "path": "assets/BodyParts3D_data/stl/FMA13414.stl",
+      "original_size": 1531084,
+      "sha256": "2b0b24b442920a5a868367a2fa6096af62b0cf1a81ab78f18f833c00c4882e4b",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA13414.stl",
+      "original_triangles": 30620,
+      "original_vertices": 15278,
+      "original_bounds": [
+        [
+          -165.43899536132812,
+          -96.52660369873047,
+          1223.77001953125
+        ],
+        [
+          -63.699501037597656,
+          5.108190059661865,
+          1334.8699951171875
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 30000,
+      "vertices": 14968,
+      "bounds": [
+        [
+          -165.43899536132812,
+          -96.53157603362449,
+          1223.77001953125
+        ],
+        [
+          -63.699501037597656,
+          5.108190059661865,
+          1334.8699951171875
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0049723348940204914,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA13415",
+      "name": "left subscapularis",
+      "path": "assets/BodyParts3D_data/stl/FMA13415.stl",
+      "original_size": 1533584,
+      "sha256": "0b9ac7108dd886892ebbe2f852f86ee1dca43a956333865fe144fd4ecc739d7b",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA13415.stl",
+      "original_triangles": 30670,
+      "original_vertices": 15281,
+      "original_bounds": [
+        [
+          62.45320129394531,
+          -96.51799774169922,
+          1223.9100341796875
+        ],
+        [
+          164.00900268554688,
+          5.010459899902344,
+          1334.8699951171875
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 30000,
+      "vertices": 14946,
+      "bounds": [
+        [
+          62.45320129394531,
+          -96.51799774169922,
+          1223.9100341796875
+        ],
+        [
+          164.00900268554688,
+          5.010459899902344,
+          1334.8699951171875
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA23130",
+      "name": "right humerus",
+      "path": "assets/BodyParts3D_data/stl/FMA23130.stl",
+      "original_size": 813484,
+      "sha256": "6e26ad2b9794b136000abe2cc0b54cade989b943214e2149732cc2db2e337dce",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA23130.stl",
+      "original_triangles": 16268,
+      "original_vertices": 8136,
+      "original_bounds": [
+        [
+          -241.57899475097656,
+          -96.71520233154297,
+          1039.449951171875
+        ],
+        [
+          -140.66799926757812,
+          -47.175201416015625,
+          1346.93994140625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3252,
+      "bounds": [
+        [
+          -241.55704620208544,
+          -96.72352855809507,
+          1039.456867184643
+        ],
+        [
+          -140.64634784053933,
+          -47.18746450610795,
+          1346.9226076486311
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.021948548891117525,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA23131",
+      "name": "left humerus",
+      "path": "assets/BodyParts3D_data/stl/FMA23131.stl",
+      "original_size": 824684,
+      "sha256": "a0650a72c481093ee8c3b1fe7cf8ad97b2d63875685e1acf608dec7a5e031748",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA23131.stl",
+      "original_triangles": 16492,
+      "original_vertices": 8248,
+      "original_bounds": [
+        [
+          139.35499572753906,
+          -96.71089935302734,
+          1039.4599609375
+        ],
+        [
+          240.25999450683594,
+          -47.17720031738281,
+          1346.93994140625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3252,
+      "bounds": [
+        [
+          139.3716859581007,
+          -96.71648470395874,
+          1039.479294339245
+        ],
+        [
+          240.25819200035508,
+          -47.15765088819056,
+          1346.9331591480263
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.019549429192252887,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA33581",
+      "name": "ascending part of right trapezius",
+      "path": "assets/BodyParts3D_data/stl/FMA33581.stl",
+      "original_size": 3481684,
+      "sha256": "c74f59a10b1bb42d578940ce25796abc8345f6cf9003722ba28f807aef845638",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA33581.stl",
+      "original_triangles": 69632,
+      "original_vertices": 34888,
+      "original_bounds": [
+        [
+          -133.8159942626953,
+          -31.170000076293945,
+          1071.4599609375
+        ],
+        [
+          0.8197749853134155,
+          28.16629981994629,
+          1356.3199462890625
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 19496,
+      "vertices": 9786,
+      "bounds": [
+        [
+          -133.8159942626953,
+          -30.98638261055553,
+          1071.4680992899252
+        ],
+        [
+          0.8276328701875119,
+          28.120098559943607,
+          1356.3234246252173
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.18361746573841486,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA33583",
+      "name": "ascending part of left trapezius",
+      "path": "assets/BodyParts3D_data/stl/FMA33583.stl",
+      "original_size": 3402484,
+      "sha256": "985b24342ab981716b86990c1e3500178acd4f372b2cc9efb20a39cf3f245946",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA33583.stl",
+      "original_triangles": 68048,
+      "original_vertices": 34024,
+      "original_bounds": [
+        [
+          -0.4934990108013153,
+          -31.02680015563965,
+          1071.52001953125
+        ],
+        [
+          133.93099975585938,
+          28.162099838256836,
+          1356.3199462890625
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 19052,
+      "vertices": 9525,
+      "bounds": [
+        [
+          -0.4941712143278224,
+          -30.97826417047703,
+          1071.4997914602402
+        ],
+        [
+          133.95163596042238,
+          28.19170804567819,
+          1356.3179600678639
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.048535985162619255,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA33584",
+      "name": "transverse part of right trapezius",
+      "path": "assets/BodyParts3D_data/stl/FMA33584.stl",
+      "original_size": 1529284,
+      "sha256": "6b66893b66589a5f859afb82fd96e940745e1d8d3a9eeea65cb899d56d44cae2",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA33584.stl",
+      "original_triangles": 30584,
+      "original_vertices": 15328,
+      "original_bounds": [
+        [
+          -163.1999969482422,
+          -66.78050231933594,
+          1313.030029296875
+        ],
+        [
+          3.9539101123809814,
+          10.844499588012695,
+          1391.6600341796875
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 18000,
+      "vertices": 9024,
+      "bounds": [
+        [
+          -163.14029058982774,
+          -66.76671855529517,
+          1313.032784559608
+        ],
+        [
+          3.9539101123809814,
+          10.858898182385783,
+          1391.6602693768798
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.05970635841444505,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA33585",
+      "name": "transverse part of left trapezius",
+      "path": "assets/BodyParts3D_data/stl/FMA33585.stl",
+      "original_size": 1514784,
+      "sha256": "a36fded775885d905d3a8d0ea8a85d5b37253c06e342fba70741a11380108f26",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA33585.stl",
+      "original_triangles": 30294,
+      "original_vertices": 15119,
+      "original_bounds": [
+        [
+          -1.1146800518035889,
+          -66.78050231933594,
+          1312.8499755859375
+        ],
+        [
+          162.5449981689453,
+          10.881999969482422,
+          1391.81005859375
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 18000,
+      "vertices": 8976,
+      "bounds": [
+        [
+          -1.074468770200484,
+          -66.79887436861446,
+          1312.842370856442
+        ],
+        [
+          162.5449981689453,
+          10.873951892317304,
+          1391.81005859375
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.04021128160310483,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA33586",
+      "name": "descending part of right trapezius",
+      "path": "assets/BodyParts3D_data/stl/FMA33586.stl",
+      "original_size": 2322584,
+      "sha256": "aac65139b02cb45c0f3c2083f8b446939190c57bf37152c960f2d0477f766049",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA33586.stl",
+      "original_triangles": 46450,
+      "original_vertices": 23209,
+      "original_bounds": [
+        [
+          -128.10000610351562,
+          -98.25700378417969,
+          1357.6600341796875
+        ],
+        [
+          3.1710898876190186,
+          -8.983590126037598,
+          1511.9000244140625
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 18000,
+      "vertices": 8987,
+      "bounds": [
+        [
+          -128.048641144762,
+          -98.23788150537331,
+          1357.6363618612484
+        ],
+        [
+          3.2162829321277844,
+          -9.007901796526841,
+          1511.9000244140625
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.05136495875362357,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA33587",
+      "name": "descending part of left trapezius",
+      "path": "assets/BodyParts3D_data/stl/FMA33587.stl",
+      "original_size": 2245184,
+      "sha256": "612025b5d2d5db9b3bafd841f74433a65e4120d4a76c80602dfcbee42a7b6ea8",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA33587.stl",
+      "original_triangles": 44902,
+      "original_vertices": 22441,
+      "original_bounds": [
+        [
+          -0.9885939955711365,
+          -98.18199920654297,
+          1357.68994140625
+        ],
+        [
+          127.30999755859375,
+          -9.0,
+          1511.8399658203125
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 18000,
+      "vertices": 8995,
+      "bounds": [
+        [
+          -0.9418380617180176,
+          -98.17776284148665,
+          1357.7082482442624
+        ],
+        [
+          127.31136395506994,
+          -8.995921691313269,
+          1511.808310141259
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.046755933853118825,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA34680",
+      "name": "clavicular part of right deltoid",
+      "path": "assets/BodyParts3D_data/stl/FMA34680.stl",
+      "original_size": 1454184,
+      "sha256": "89f2568231a3f44d4de8119e8d3a5de8303ce18b607338be448e4de9169fcb9e",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA34680.stl",
+      "original_triangles": 29082,
+      "original_vertices": 14543,
+      "original_bounds": [
+        [
+          -204.66900634765625,
+          -117.70600128173828,
+          1214.1500244140625
+        ],
+        [
+          -82.46910095214844,
+          -64.5531997680664,
+          1365.4599609375
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 18000,
+      "vertices": 9002,
+      "bounds": [
+        [
+          -204.66900634765625,
+          -117.70600128173828,
+          1214.12734230409
+        ],
+        [
+          -82.48375416722541,
+          -64.55586559164492,
+          1365.4759854113322
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.02268210997249298,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA34681",
+      "name": "clavicular part of left deltoid",
+      "path": "assets/BodyParts3D_data/stl/FMA34681.stl",
+      "original_size": 1424384,
+      "sha256": "74a6b52b59635579a69047bd98c544a6f4427f270ecc5abe78b70109304342d4",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA34681.stl",
+      "original_triangles": 28486,
+      "original_vertices": 14245,
+      "original_bounds": [
+        [
+          81.1677017211914,
+          -117.7040023803711,
+          1215.7099609375
+        ],
+        [
+          203.18800354003906,
+          -64.55220031738281,
+          1365.469970703125
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 18000,
+      "vertices": 9002,
+      "bounds": [
+        [
+          81.17276687032457,
+          -117.7040023803711,
+          1215.7099609375
+        ],
+        [
+          203.18800354003906,
+          -64.53575942397623,
+          1365.4591475579
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.016440893406581836,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA34682",
+      "name": "acromial part of right deltoid",
+      "path": "assets/BodyParts3D_data/stl/FMA34682.stl",
+      "original_size": 1484184,
+      "sha256": "1d261c2d378ca98a352dca1511bb1c2aa005a0a4309b9f9998d23d8397d80d0b",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA34682.stl",
+      "original_triangles": 29682,
+      "original_vertices": 14847,
+      "original_bounds": [
+        [
+          -228.08700561523438,
+          -98.42340087890625,
+          1215.3800048828125
+        ],
+        [
+          -155.03399658203125,
+          -36.90719985961914,
+          1358.31005859375
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 18000,
+      "vertices": 9004,
+      "bounds": [
+        [
+          -228.08700561523438,
+          -98.43945265180658,
+          1215.3876748668922
+        ],
+        [
+          -155.03399658203125,
+          -36.9169413748156,
+          1358.300048828125
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.016051772900326,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA34683",
+      "name": "acromial part of left deltoid",
+      "path": "assets/BodyParts3D_data/stl/FMA34683.stl",
+      "original_size": 1453884,
+      "sha256": "82c39b100f36dd92ea51bf00cd233486d5b2e1c7dfdd265a85b8185faa0e07ae",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA34683.stl",
+      "original_triangles": 29076,
+      "original_vertices": 14540,
+      "original_bounds": [
+        [
+          153.88600158691406,
+          -98.41179656982422,
+          1215.3699951171875
+        ],
+        [
+          226.71499633789062,
+          -36.910099029541016,
+          1358.31005859375
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 18000,
+      "vertices": 9002,
+      "bounds": [
+        [
+          153.88600158691406,
+          -98.41281270481844,
+          1215.3771339785073
+        ],
+        [
+          226.71499633789062,
+          -36.90132925122257,
+          1358.3089270705063
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.008769778318445276,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA34684",
+      "name": "spinal part of right deltoid",
+      "path": "assets/BodyParts3D_data/stl/FMA34684.stl",
+      "original_size": 2200584,
+      "sha256": "685c2c3b8e24b7a31e2274749b5306d96880420feb035ea4ecce5fb2d0993ac0",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA34684.stl",
+      "original_triangles": 44010,
+      "original_vertices": 22025,
+      "original_bounds": [
+        [
+          -220.4770050048828,
+          -75.60179901123047,
+          1198.0
+        ],
+        [
+          -88.10350036621094,
+          1.9271899461746216,
+          1349.5400390625
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 18000,
+      "vertices": 9010,
+      "bounds": [
+        [
+          -220.46200561523438,
+          -75.6319027266898,
+          1198.15889773779
+        ],
+        [
+          -88.10350036621094,
+          1.912789341906432,
+          1349.5539235474612
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.15889773779008465,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA34685",
+      "name": "spinal part of left deltoid",
+      "path": "assets/BodyParts3D_data/stl/FMA34685.stl",
+      "original_size": 2231484,
+      "sha256": "d87ce42e4e42b8332e1677d35d59201fbc825de745ca77f9740741ef8bd42b3a",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA34685.stl",
+      "original_triangles": 44628,
+      "original_vertices": 22316,
+      "original_bounds": [
+        [
+          87.03209686279297,
+          -75.50250244140625,
+          1198.219970703125
+        ],
+        [
+          219.14199829101562,
+          1.9214199781417847,
+          1349.530029296875
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 18000,
+      "vertices": 9002,
+      "bounds": [
+        [
+          87.00602667966496,
+          -75.51156419534404,
+          1198.2549643182556
+        ],
+        [
+          219.14246949334162,
+          1.9207764689139817,
+          1349.530029296875
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.034993615130588296,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA34690",
+      "name": "clavicular part of right pectoralis major",
+      "path": "assets/BodyParts3D_data/stl/FMA34690.stl",
+      "original_size": 466584,
+      "sha256": "1725833b2da2e72bd64322c256e81910eae9fb9490ee721fd82910ae2eaed921",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA34690.stl",
+      "original_triangles": 9330,
+      "original_vertices": 4709,
+      "original_bounds": [
+        [
+          -194.58200073242188,
+          -145.35499572753906,
+          1249.300048828125
+        ],
+        [
+          -26.301000595092773,
+          -81.86409759521484,
+          1352.0
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 9330,
+      "vertices": 4709,
+      "bounds": [
+        [
+          -194.58200073242188,
+          -145.35499572753906,
+          1249.300048828125
+        ],
+        [
+          -26.301000595092773,
+          -81.86409759521484,
+          1352.0
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA34691",
+      "name": "clavicular part of left pectoralis major",
+      "path": "assets/BodyParts3D_data/stl/FMA34691.stl",
+      "original_size": 460684,
+      "sha256": "29d0cc082b0ee0b753eafa1f259fd0e3da8de4a3a480a863abef76664a432f6a",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA34691.stl",
+      "original_triangles": 9212,
+      "original_vertices": 4608,
+      "original_bounds": [
+        [
+          25.0,
+          -145.31500244140625,
+          1249.5
+        ],
+        [
+          193.10899353027344,
+          -81.89450073242188,
+          1351.5
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 9212,
+      "vertices": 4608,
+      "bounds": [
+        [
+          25.0,
+          -145.31500244140625,
+          1249.5
+        ],
+        [
+          193.10899353027344,
+          -81.89450073242188,
+          1351.5
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA45874",
+      "name": "abdominal part of right pectoralis major",
+      "path": "assets/BodyParts3D_data/stl/FMA45874.stl",
+      "original_size": 377384,
+      "sha256": "130109f109bac097eb5c710b7e34cb9e7ffa1ac0f88a76182fe8795ba19b2056",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA45874.stl",
+      "original_triangles": 7546,
+      "original_vertices": 3775,
+      "original_bounds": [
+        [
+          -180.89599609375,
+          -210.37899780273438,
+          1121.5
+        ],
+        [
+          -51.88019943237305,
+          -81.62889862060547,
+          1292.719970703125
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 7546,
+      "vertices": 3775,
+      "bounds": [
+        [
+          -180.89599609375,
+          -210.37899780273438,
+          1121.5
+        ],
+        [
+          -51.88019943237305,
+          -81.62889862060547,
+          1292.719970703125
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA45875",
+      "name": "abdominal part of left pectoralis major",
+      "path": "assets/BodyParts3D_data/stl/FMA45875.stl",
+      "original_size": 373484,
+      "sha256": "57ff119e61e7af839088d9d6581c2898384ad66a00c0c457361d316f8ff90099",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA45875.stl",
+      "original_triangles": 7468,
+      "original_vertices": 3736,
+      "original_bounds": [
+        [
+          50.5,
+          -210.36300659179688,
+          1121.739990234375
+        ],
+        [
+          179.5,
+          -81.74610137939453,
+          1292.699951171875
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 7468,
+      "vertices": 3736,
+      "bounds": [
+        [
+          50.5,
+          -210.36300659179688,
+          1121.739990234375
+        ],
+        [
+          179.5,
+          -81.74610137939453,
+          1292.699951171875
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA7486",
+      "name": "manubrium",
+      "path": "assets/BodyParts3D_data/stl/FMA7486.stl",
+      "original_size": 594184,
+      "sha256": "1d503e4a4b7b7090bb43ced9870d8bf8c618c4cc6c88f9570a6a3c0962b6597b",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7486.stl",
+      "original_triangles": 11882,
+      "original_vertices": 5943,
+      "original_bounds": [
+        [
+          -28.287399291992188,
+          -179.072998046875,
+          1294.030029296875
+        ],
+        [
+          26.963600158691406,
+          -128.45799255371094,
+          1346.2900390625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3252,
+      "bounds": [
+        [
+          -28.287399291992188,
+          -179.06698847390356,
+          1294.0180194605434
+        ],
+        [
+          26.963600158691406,
+          -128.4570545258365,
+          1346.2904955970128
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.012009836331571933,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA7487",
+      "name": "body of sternum",
+      "path": "assets/BodyParts3D_data/stl/FMA7487.stl",
+      "original_size": 995884,
+      "sha256": "33488974f006fbf6404b7c3b095fac3502cd4c2abc787293eaf21e4c84193a90",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7487.stl",
+      "original_triangles": 19916,
+      "original_vertices": 9956,
+      "original_bounds": [
+        [
+          -24.065000534057617,
+          -206.58599853515625,
+          1187.06005859375
+        ],
+        [
+          22.742000579833984,
+          -164.83999633789062,
+          1302.5999755859375
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3250,
+      "bounds": [
+        [
+          -24.06006010281758,
+          -206.5860861167854,
+          1187.0371064963942
+        ],
+        [
+          22.73941382894185,
+          -164.8192419771904,
+          1302.5999755859375
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.02295209735575554,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA7488",
+      "name": "xiphoid process",
+      "path": "assets/BodyParts3D_data/stl/FMA7488.stl",
+      "original_size": 204384,
+      "sha256": "1cf0972021a6dc32d12b5d9da6bd4f3f68ba79005d3590ef550cb416b9cc1431",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7488.stl",
+      "original_triangles": 4086,
+      "original_vertices": 2045,
+      "original_bounds": [
+        [
+          -11.187100410461426,
+          -205.61000061035156,
+          1168.989990234375
+        ],
+        [
+          9.858630180358887,
+          -190.6959991455078,
+          1191.050048828125
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 4086,
+      "vertices": 2045,
+      "bounds": [
+        [
+          -11.187100410461426,
+          -205.61000061035156,
+          1168.989990234375
+        ],
+        [
+          9.858630180358887,
+          -190.6959991455078,
+          1191.050048828125
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA7857",
+      "name": "right first rib",
+      "path": "assets/BodyParts3D_data/stl/FMA7857.stl",
+      "original_size": 709784,
+      "sha256": "60aaf884bbba890b825cc96036ab3af04ab8ba9a8d283752ba5c86105927b265",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7857.stl",
+      "original_triangles": 14194,
+      "original_vertices": 7099,
+      "original_bounds": [
+        [
+          -69.52619934082031,
+          -133.81399536132812,
+          1330.030029296875
+        ],
+        [
+          -16.3705997467041,
+          -65.39769744873047,
+          1387.550048828125
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3252,
+      "bounds": [
+        [
+          -69.52648032451532,
+          -133.82389614388006,
+          1330.0315584121888
+        ],
+        [
+          -16.369404913457007,
+          -65.39661472415322,
+          1387.5577059538396
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.009900782551937937,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA7875",
+      "name": "right first costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/FMA7875.stl",
+      "original_size": 117184,
+      "sha256": "5a92e898b016f1d6cc485498ff0f0e207b31098feccabc85d5219f103c4cb206",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7875.stl",
+      "original_triangles": 2342,
+      "original_vertices": 1199,
+      "original_bounds": [
+        [
+          -53.708099365234375,
+          -148.04100036621094,
+          1321.6800537109375
+        ],
+        [
+          40.55619812011719,
+          -124.40799713134766,
+          1340.2099609375
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 2342,
+      "vertices": 1199,
+      "bounds": [
+        [
+          -53.708099365234375,
+          -148.04100036621094,
+          1321.6800537109375
+        ],
+        [
+          40.55619812011719,
+          -124.40799713134766,
+          1340.2099609375
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA7882",
+      "name": "right second rib",
+      "path": "assets/BodyParts3D_data/stl/FMA7882.stl",
+      "original_size": 1184784,
+      "sha256": "be841be06ebe7f2554655e222a5c5237a40103335816eb6c2d51dae28bb9a7b0",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7882.stl",
+      "original_triangles": 23694,
+      "original_vertices": 11849,
+      "original_bounds": [
+        [
+          -96.8541030883789,
+          -162.44400024414062,
+          1289.31005859375
+        ],
+        [
+          -17.34939956665039,
+          -54.024898529052734,
+          1377.699951171875
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6634,
+      "vertices": 3319,
+      "bounds": [
+        [
+          -96.86262307902157,
+          -162.4314905646796,
+          1289.294309575444
+        ],
+        [
+          -17.33709932315102,
+          -54.018569946388524,
+          1377.700158991439
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.015749018305996287,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA7886",
+      "name": "right second costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/FMA7886.stl",
+      "original_size": 127084,
+      "sha256": "a714eaf849a06c058e7decd6f835395ae5d311087cb421b54ae8b8ad9037e8af",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7886.stl",
+      "original_triangles": 2540,
+      "original_vertices": 1272,
+      "original_bounds": [
+        [
+          -45.15489959716797,
+          -177.09300231933594,
+          1287.2900390625
+        ],
+        [
+          -12.79539966583252,
+          -153.34500122070312,
+          1303.6300048828125
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 2540,
+      "vertices": 1272,
+      "bounds": [
+        [
+          -45.15489959716797,
+          -177.09300231933594,
+          1287.2900390625
+        ],
+        [
+          -12.79539966583252,
+          -153.34500122070312,
+          1303.6300048828125
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA7909",
+      "name": "right third rib",
+      "path": "assets/BodyParts3D_data/stl/FMA7909.stl",
+      "original_size": 1543084,
+      "sha256": "942b53665d37f1541b49772e092d557ffee0407fa917205eb204c612c707710a",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7909.stl",
+      "original_triangles": 30860,
+      "original_vertices": 15432,
+      "original_bounds": [
+        [
+          -109.58200073242188,
+          -171.85899353027344,
+          1256.0699462890625
+        ],
+        [
+          -17.110300064086914,
+          -37.079898834228516,
+          1358.47998046875
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 8640,
+      "vertices": 4322,
+      "bounds": [
+        [
+          -109.58529471963612,
+          -171.85518769368807,
+          1256.059176380068
+        ],
+        [
+          -17.11041047267425,
+          -37.08246854210393,
+          1358.479218974812
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.01076990899446173,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA7913",
+      "name": "right third costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/FMA7913.stl",
+      "original_size": 134784,
+      "sha256": "46ee473827b2d0c86e89e987abd6a3a06bf58d83b1cf5a15ac74a4e329407fd8",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7913.stl",
+      "original_triangles": 2694,
+      "original_vertices": 1351,
+      "original_bounds": [
+        [
+          -51.91230010986328,
+          -186.16200256347656,
+          1255.68994140625
+        ],
+        [
+          -15.44159984588623,
+          -164.43600463867188,
+          1274.5400390625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 2694,
+      "vertices": 1351,
+      "bounds": [
+        [
+          -51.91230010986328,
+          -186.16200256347656,
+          1255.68994140625
+        ],
+        [
+          -15.44159984588623,
+          -164.43600463867188,
+          1274.5400390625
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA7957",
+      "name": "right fourth rib",
+      "path": "assets/BodyParts3D_data/stl/FMA7957.stl",
+      "original_size": 1924484,
+      "sha256": "f09aed293efeaca491348e4b0d68aba243ad69b12da16c99ca0af8dfdbbe1537",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7957.stl",
+      "original_triangles": 38488,
+      "original_vertices": 19246,
+      "original_bounds": [
+        [
+          -122.0260009765625,
+          -187.70799255371094,
+          1223.969970703125
+        ],
+        [
+          -15.922499656677246,
+          -23.306499481201172,
+          1337.3199462890625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 10776,
+      "vertices": 5390,
+      "bounds": [
+        [
+          -122.01828894500095,
+          -187.706308208728,
+          1223.964754744043
+        ],
+        [
+          -15.92222238851194,
+          -23.29805342856426,
+          1337.3172144988487
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.008446052636912782,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA7976",
+      "name": "right fourth costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/FMA7976.stl",
+      "original_size": 174384,
+      "sha256": "8eb4e349353481cb9fc5e61cc64335d09fdd835b704725d21a7a0259f579b2c8",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7976.stl",
+      "original_triangles": 3486,
+      "original_vertices": 1759,
+      "original_bounds": [
+        [
+          -69.13310241699219,
+          -192.2169952392578,
+          1223.280029296875
+        ],
+        [
+          -16.26729965209961,
+          -179.64599609375,
+          1251.449951171875
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 3486,
+      "vertices": 1759,
+      "bounds": [
+        [
+          -69.13310241699219,
+          -192.2169952392578,
+          1223.280029296875
+        ],
+        [
+          -16.26729965209961,
+          -179.64599609375,
+          1251.449951171875
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA7987",
+      "name": "left first rib",
+      "path": "assets/BodyParts3D_data/stl/FMA7987.stl",
+      "original_size": 773284,
+      "sha256": "47054d1d5654d7612a853d28529784a04719235c7162c20f3c11b14778735526",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA7987.stl",
+      "original_triangles": 15464,
+      "original_vertices": 7734,
+      "original_bounds": [
+        [
+          13.327400207519531,
+          -133.78399658203125,
+          1330.4100341796875
+        ],
+        [
+          67.20259857177734,
+          -65.50779724121094,
+          1387.530029296875
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3252,
+      "bounds": [
+        [
+          13.333897854070138,
+          -133.773125791171,
+          1330.4069270107864
+        ],
+        [
+          67.20494964220401,
+          -65.51663733465558,
+          1387.5324688728529
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.010870790860252555,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA79979",
+      "name": "sternocostal part of right pectoralis major",
+      "path": "assets/BodyParts3D_data/stl/FMA79979.stl",
+      "original_size": 1800784,
+      "sha256": "50cec276c3919d5c8857e789852a0e7cfe2c3d789bfd52334e4dc37849079915",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA79979.stl",
+      "original_triangles": 36014,
+      "original_vertices": 18007,
+      "original_bounds": [
+        [
+          -187.84800720214844,
+          -220.4409942626953,
+          1160.8800048828125
+        ],
+        [
+          -3.7943599224090576,
+          -82.5,
+          1337.25
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 18000,
+      "vertices": 9000,
+      "bounds": [
+        [
+          -187.86833343641763,
+          -220.46319215857542,
+          1160.8955222118311
+        ],
+        [
+          -3.785686932941244,
+          -82.47130164718817,
+          1337.2495438365622
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.028698352811829864,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA79980",
+      "name": "sternocostal part of left pectoralis major",
+      "path": "assets/BodyParts3D_data/stl/FMA79980.stl",
+      "original_size": 1789984,
+      "sha256": "6a7dcc338b91d2f7201a3c19c120d0c9067874f470f3c626f2a965e11893940f",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA79980.stl",
+      "original_triangles": 35798,
+      "original_vertices": 17893,
+      "original_bounds": [
+        [
+          2.5,
+          -220.47999572753906,
+          1160.9000244140625
+        ],
+        [
+          186.54400634765625,
+          -82.48049926757812,
+          1337.2900390625
+        ]
+      ],
+      "layer": "superficial",
+      "triangles": 18000,
+      "vertices": 8995,
+      "bounds": [
+        [
+          2.4814941772958976,
+          -220.503234419132,
+          1160.9000244140625
+        ],
+        [
+          186.5403219900665,
+          -82.48049926757812,
+          1337.357517457023
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.06747839452305016,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8005",
+      "name": "left first costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/FMA8005.stl",
+      "original_size": 110284,
+      "sha256": "ec3ce37db56619908322f97ec11a3fac6af3783b1c1becf0584aba0b3aaa34d0",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8005.stl",
+      "original_triangles": 2204,
+      "original_vertices": 1104,
+      "original_bounds": [
+        [
+          21.97599983215332,
+          -148.0290069580078,
+          1321.68994140625
+        ],
+        [
+          52.08290100097656,
+          -124.7509994506836,
+          1340.800048828125
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 2204,
+      "vertices": 1104,
+      "bounds": [
+        [
+          21.97599983215332,
+          -148.0290069580078,
+          1321.68994140625
+        ],
+        [
+          52.08290100097656,
+          -124.7509994506836,
+          1340.800048828125
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA8012",
+      "name": "left second rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8012.stl",
+      "original_size": 1265284,
+      "sha256": "f6aadf30d7b507bd545fdcbb4f43630fc331c652fe1c4024d75380c1dfae45e6",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8012.stl",
+      "original_triangles": 25304,
+      "original_vertices": 12654,
+      "original_bounds": [
+        [
+          15.036399841308594,
+          -162.3719940185547,
+          1289.3499755859375
+        ],
+        [
+          94.53510284423828,
+          -53.69129943847656,
+          1379.199951171875
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 7084,
+      "vertices": 3544,
+      "bounds": [
+        [
+          15.028539057630217,
+          -162.3771467138288,
+          1289.344039091592
+        ],
+        [
+          94.536859795503,
+          -53.685907674941845,
+          1379.2020285836877
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.007860783678376393,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8031",
+      "name": "left second costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/FMA8031.stl",
+      "original_size": 117584,
+      "sha256": "a1789b441e573b99c2ec9bc926bbbb4ea3e1320024a4d192a495eb6e6d17380b",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8031.stl",
+      "original_triangles": 2350,
+      "original_vertices": 1177,
+      "original_bounds": [
+        [
+          11.484199523925781,
+          -177.08399963378906,
+          1287.2900390625
+        ],
+        [
+          43.632598876953125,
+          -153.0709991455078,
+          1303.9599609375
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 2350,
+      "vertices": 1177,
+      "bounds": [
+        [
+          11.484199523925781,
+          -177.08399963378906,
+          1287.2900390625
+        ],
+        [
+          43.632598876953125,
+          -153.0709991455078,
+          1303.9599609375
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA8039",
+      "name": "left third rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8039.stl",
+      "original_size": 1560684,
+      "sha256": "344b8098d9d10c0fb24bc11cd5f1cf41aba35070c4344d84b9a9b9b01026d394",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8039.stl",
+      "original_triangles": 31212,
+      "original_vertices": 15608,
+      "original_bounds": [
+        [
+          14.813799858093262,
+          -171.83900451660156,
+          1256.0799560546875
+        ],
+        [
+          107.27100372314453,
+          -37.083499908447266,
+          1358.469970703125
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 8738,
+      "vertices": 4371,
+      "bounds": [
+        [
+          14.812175377803271,
+          -171.83183793236347,
+          1256.0637432152207
+        ],
+        [
+          107.26605977004884,
+          -37.078347232001924,
+          1358.4640764459718
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.016212839466788864,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8058",
+      "name": "left third costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/FMA8058.stl",
+      "original_size": 121484,
+      "sha256": "94b352139f62506839687cef4dc7ffc9e8314094a4975cc0d9105f79eedc376a",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8058.stl",
+      "original_triangles": 2428,
+      "original_vertices": 1216,
+      "original_bounds": [
+        [
+          14.122300148010254,
+          -186.16099548339844,
+          1255.77001953125
+        ],
+        [
+          49.330501556396484,
+          -164.447998046875,
+          1274.5400390625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 2428,
+      "vertices": 1216,
+      "bounds": [
+        [
+          14.122300148010254,
+          -186.16099548339844,
+          1255.77001953125
+        ],
+        [
+          49.330501556396484,
+          -164.447998046875,
+          1274.5400390625
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA8066",
+      "name": "right fifth rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8066.stl",
+      "original_size": 2081784,
+      "sha256": "692ce079c288c646d05f30bd656554c2ea5efb382390a2cfa5f1f3215a57fb4c",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8066.stl",
+      "original_triangles": 41634,
+      "original_vertices": 20819,
+      "original_bounds": [
+        [
+          -127.75299835205078,
+          -196.70899963378906,
+          1188.8699951171875
+        ],
+        [
+          -15.610799789428711,
+          -13.423299789428711,
+          1310.8399658203125
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 11656,
+      "vertices": 5830,
+      "bounds": [
+        [
+          -127.7521612786493,
+          -196.70899963378906,
+          1188.86205128333
+        ],
+        [
+          -15.607146254294024,
+          -13.425806624586187,
+          1310.8401732716566
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.007943833857552818,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8070",
+      "name": "right fifth costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/FMA8070.stl",
+      "original_size": 241584,
+      "sha256": "4806b779a0c7ff894f258172c8d38ea27773846dfde5c3dbc4ec1970efc934aa",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8070.stl",
+      "original_triangles": 4830,
+      "original_vertices": 2417,
+      "original_bounds": [
+        [
+          -82.78019714355469,
+          -204.14999389648438,
+          1188.1300048828125
+        ],
+        [
+          -19.01129913330078,
+          -188.03399658203125,
+          1226.3199462890625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 4830,
+      "vertices": 2417,
+      "bounds": [
+        [
+          -82.78019714355469,
+          -204.14999389648438,
+          1188.1300048828125
+        ],
+        [
+          -19.01129913330078,
+          -188.03399658203125,
+          1226.3199462890625
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA8093",
+      "name": "left fifth rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8093.stl",
+      "original_size": 2078484,
+      "sha256": "c795ccae604bc9ffa90b607c04135548e6c6febcbe2276fb19a29167d4f2591e",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8093.stl",
+      "original_triangles": 41568,
+      "original_vertices": 20786,
+      "original_bounds": [
+        [
+          13.307999610900879,
+          -196.6439971923828,
+          1188.9100341796875
+        ],
+        [
+          125.44300079345703,
+          -13.425999641418457,
+          1310.8299560546875
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 11638,
+      "vertices": 5821,
+      "bounds": [
+        [
+          13.299825901396035,
+          -196.6439971923828,
+          1188.909949552576
+        ],
+        [
+          125.43956414364068,
+          -13.423654394900995,
+          1310.8273933841983
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.00817370950484353,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8112",
+      "name": "left fifth costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/FMA8112.stl",
+      "original_size": 226884,
+      "sha256": "ec2b2c0aa5181884e2661695f821e34e3a3774ae4cce7125b6d8eee8cc396945",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8112.stl",
+      "original_triangles": 4536,
+      "original_vertices": 2270,
+      "original_bounds": [
+        [
+          17.70549964904785,
+          -204.1490020751953,
+          1188.1400146484375
+        ],
+        [
+          81.34429931640625,
+          -188.05999755859375,
+          1226.3199462890625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 4536,
+      "vertices": 2270,
+      "bounds": [
+        [
+          17.70549964904785,
+          -204.1490020751953,
+          1188.1400146484375
+        ],
+        [
+          81.34429931640625,
+          -188.05999755859375,
+          1226.3199462890625
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA8148",
+      "name": "left fourth rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8148.stl",
+      "original_size": 1896184,
+      "sha256": "477e7de3c896937eb7df14760a63c0003cdeb6de9ae156d02a46da960081456f",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8148.stl",
+      "original_triangles": 37922,
+      "original_vertices": 18963,
+      "original_bounds": [
+        [
+          13.613200187683105,
+          -187.6580047607422,
+          1223.56005859375
+        ],
+        [
+          119.72000122070312,
+          -23.308799743652344,
+          1337.3199462890625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 10618,
+      "vertices": 5311,
+      "bounds": [
+        [
+          13.611592348025011,
+          -187.64996180710347,
+          1223.5702663130683
+        ],
+        [
+          119.7243830712648,
+          -23.302798269639332,
+          1337.3224308170434
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.010207719318259478,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8167",
+      "name": "left fourth costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/FMA8167.stl",
+      "original_size": 161084,
+      "sha256": "3ad3eed191f35c724b5beefaa835852b3e3f3e874871278bb5423cef17f2efcd",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8167.stl",
+      "original_triangles": 3220,
+      "original_vertices": 1612,
+      "original_bounds": [
+        [
+          14.956399917602539,
+          -192.21499633789062,
+          1223.2900390625
+        ],
+        [
+          67.6458969116211,
+          -179.6179962158203,
+          1251.43994140625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 3220,
+      "vertices": 1612,
+      "bounds": [
+        [
+          14.956399917602539,
+          -192.21499633789062,
+          1223.2900390625
+        ],
+        [
+          67.6458969116211,
+          -179.6179962158203,
+          1251.43994140625
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA8175",
+      "name": "right sixth rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8175.stl",
+      "original_size": 2231784,
+      "sha256": "c7ceddf05e6f5b31a51f5cd5017659f10496fc004007052c45c0fddce2cbcf90",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8175.stl",
+      "original_triangles": 44634,
+      "original_vertices": 22319,
+      "original_bounds": [
+        [
+          -135.0290069580078,
+          -193.5679931640625,
+          1154.3699951171875
+        ],
+        [
+          -15.857000350952148,
+          -3.622450113296509,
+          1288.5400390625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 12496,
+      "vertices": 6250,
+      "bounds": [
+        [
+          -135.03069849914007,
+          -193.56763521875746,
+          1154.3699951171875
+        ],
+        [
+          -15.862428320978227,
+          -3.6120289151509244,
+          1288.5503853305622
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.010421198145584398,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8194",
+      "name": "right sixth costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/FMA8194.stl",
+      "original_size": 303984,
+      "sha256": "0036ae34629bdc085cdca443267e6624fa645623b7baf0a34469920689778552",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8194.stl",
+      "original_triangles": 6078,
+      "original_vertices": 3041,
+      "original_bounds": [
+        [
+          -93.7135009765625,
+          -207.697998046875,
+          1153.93994140625
+        ],
+        [
+          -15.45419979095459,
+          -184.7239990234375,
+          1207.6199951171875
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6078,
+      "vertices": 3041,
+      "bounds": [
+        [
+          -93.7135009765625,
+          -207.697998046875,
+          1153.93994140625
+        ],
+        [
+          -15.45419979095459,
+          -184.7239990234375,
+          1207.6199951171875
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA8202",
+      "name": "left sixth rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8202.stl",
+      "original_size": 2221784,
+      "sha256": "1230ade55f5abf93769e38411a2e6cb72a8e480a9335bfff21a0ef4c3ef78a1c",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8202.stl",
+      "original_triangles": 44434,
+      "original_vertices": 22219,
+      "original_bounds": [
+        [
+          13.549099922180176,
+          -193.5469970703125,
+          1154.4000244140625
+        ],
+        [
+          132.71200561523438,
+          -3.62391996383667,
+          1288.5400390625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 12440,
+      "vertices": 6222,
+      "bounds": [
+        [
+          13.55102161817886,
+          -193.5405339667318,
+          1154.3993992852684
+        ],
+        [
+          132.70265573203093,
+          -3.617467077928792,
+          1288.540467512053
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.009349883203441323,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8221",
+      "name": "left sixth costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/FMA8221.stl",
+      "original_size": 298384,
+      "sha256": "a378b49e15d1a728170cc4a14642bd40d3a451f601e60e41204ce004f0025708",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8221.stl",
+      "original_triangles": 5966,
+      "original_vertices": 2985,
+      "original_bounds": [
+        [
+          14.165300369262695,
+          -207.6959991455078,
+          1153.93994140625
+        ],
+        [
+          92.31009674072266,
+          -184.9510040283203,
+          1207.6199951171875
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 5966,
+      "vertices": 2985,
+      "bounds": [
+        [
+          14.165300369262695,
+          -207.6959991455078,
+          1153.93994140625
+        ],
+        [
+          92.31009674072266,
+          -184.9510040283203,
+          1207.6199951171875
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA8229",
+      "name": "right seventh rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8229.stl",
+      "original_size": 2157384,
+      "sha256": "035891a2b0a602bc07206e6a560c43ace3270f9111fda00d3407a95991a69e3f",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8229.stl",
+      "original_triangles": 43146,
+      "original_vertices": 21575,
+      "original_bounds": [
+        [
+          -137.75900268554688,
+          -180.30099487304688,
+          1121.199951171875
+        ],
+        [
+          -16.56999969482422,
+          -4.478509902954102,
+          1260.93994140625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 12080,
+      "vertices": 6042,
+      "bounds": [
+        [
+          -137.75620070776426,
+          -180.30348722395766,
+          1121.2002282827507
+        ],
+        [
+          -16.566625118474136,
+          -4.4683137365199865,
+          1260.9472665868175
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.010196166434115028,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8248",
+      "name": "right seventh costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/FMA8248.stl",
+      "original_size": 524684,
+      "sha256": "deed7fc150913c7f1a5944ede84f5c80314bf80ee320e086040694232e440b89",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8248.stl",
+      "original_triangles": 10492,
+      "original_vertices": 5274,
+      "original_bounds": [
+        [
+          -110.73899841308594,
+          -206.8470001220703,
+          1118.27001953125
+        ],
+        [
+          104.58100128173828,
+          -169.9949951171875,
+          1194.219970703125
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 10492,
+      "vertices": 5274,
+      "bounds": [
+        [
+          -110.73899841308594,
+          -206.8470001220703,
+          1118.27001953125
+        ],
+        [
+          104.58100128173828,
+          -169.9949951171875,
+          1194.219970703125
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (bounds-change safeguard retained original)"
+    },
+    {
+      "id": "FMA8256",
+      "name": "left seventh rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8256.stl",
+      "original_size": 2203184,
+      "sha256": "48a8cb5f072ee227097420c8af4707f1a2cae82127b3b11f846a6a80d8a66803",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8256.stl",
+      "original_triangles": 44062,
+      "original_vertices": 22033,
+      "original_bounds": [
+        [
+          14.262299537658691,
+          -180.23899841308594,
+          1121.239990234375
+        ],
+        [
+          135.44900512695312,
+          -4.478499889373779,
+          1260.93994140625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 12336,
+      "vertices": 6170,
+      "bounds": [
+        [
+          14.26052197066502,
+          -180.2351743427112,
+          1121.253157402177
+        ],
+        [
+          135.44367583662552,
+          -4.481935456950311,
+          1260.9390996262468
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.013167167802066615,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8275",
+      "name": "left seventh costal cartilage",
+      "path": "assets/BodyParts3D_data/stl/FMA8275.stl",
+      "original_size": 495184,
+      "sha256": "22f94e1cff58983b435c2c838bf28b286172c226b36499160c3bbcedeadff098",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8275.stl",
+      "original_triangles": 9902,
+      "original_vertices": 4953,
+      "original_bounds": [
+        [
+          5.450069904327393,
+          -206.8159942626953,
+          1118.27001953125
+        ],
+        [
+          109.3479995727539,
+          -170.69500732421875,
+          1194.2099609375
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3252,
+      "bounds": [
+        [
+          5.449211616534191,
+          -206.8159942626953,
+          1118.27001953125
+        ],
+        [
+          109.3479995727539,
+          -170.693299257562,
+          1194.2076270558373
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0023338816627074266,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8283",
+      "name": "right eighth rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8283.stl",
+      "original_size": 1832384,
+      "sha256": "bb77ea1b25858457b67e2be43a09077a2de0e2a3c662c3bc2b1528f28b458b84",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8283.stl",
+      "original_triangles": 36646,
+      "original_vertices": 18325,
+      "original_bounds": [
+        [
+          -131.60800170898438,
+          -162.75599670410156,
+          1086.18994140625
+        ],
+        [
+          -17.48979949951172,
+          -4.554810047149658,
+          1232.8800048828125
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 10260,
+      "vertices": 5132,
+      "bounds": [
+        [
+          -131.60964518568198,
+          -162.74795870094104,
+          1086.179449814367
+        ],
+        [
+          -17.4841304203081,
+          -4.553221748059761,
+          1232.8769162941414
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.010491591883010187,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8310",
+      "name": "left eighth rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8310.stl",
+      "original_size": 1856784,
+      "sha256": "89a351122e11281fb5f2ac6a6b7d7d79ca3c6c04f5be19cfcb9264988b3c9c33",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8310.stl",
+      "original_triangles": 37134,
+      "original_vertices": 18569,
+      "original_bounds": [
+        [
+          15.17870044708252,
+          -162.7259979248047,
+          1086.2099609375
+        ],
+        [
+          129.29800415039062,
+          -4.555729866027832,
+          1232.8699951171875
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 10396,
+      "vertices": 5200,
+      "bounds": [
+        [
+          15.174236303432608,
+          -162.70854370709324,
+          1086.204478256466
+        ],
+        [
+          129.29578472684037,
+          -4.546849131046948,
+          1232.8741062009613
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.017454217711446063,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8364",
+      "name": "right ninth rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8364.stl",
+      "original_size": 1713984,
+      "sha256": "22f08d07eb9edcd51a3de7d3bb59df3cf848cc091808ec9e7080a937620a06fe",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8364.stl",
+      "original_triangles": 34278,
+      "original_vertices": 17141,
+      "original_bounds": [
+        [
+          -129.77099609375,
+          -135.68600463867188,
+          1055.68994140625
+        ],
+        [
+          -18.22960090637207,
+          -7.5069899559021,
+          1205.8599853515625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 9596,
+      "vertices": 4800,
+      "bounds": [
+        [
+          -129.77499490601744,
+          -135.6719970703125,
+          1055.6891385420934
+        ],
+        [
+          -18.226826596262562,
+          -7.5045009473613025,
+          1205.8599306071508
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.014007568359375,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8391",
+      "name": "left ninth rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8391.stl",
+      "original_size": 1801084,
+      "sha256": "b912e0b9e6238b00620a657d299db5f08fcfb7cc359ac56f80d8c5c45a93a3a4",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8391.stl",
+      "original_triangles": 36020,
+      "original_vertices": 18012,
+      "original_bounds": [
+        [
+          15.923199653625488,
+          -135.63999938964844,
+          1055.72998046875
+        ],
+        [
+          127.46099853515625,
+          -7.507559776306152,
+          1205.8399658203125
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 10084,
+      "vertices": 5044,
+      "bounds": [
+        [
+          15.911754554359373,
+          -135.62938324851896,
+          1055.7334740618824
+        ],
+        [
+          127.47432684397758,
+          -7.502229185413634,
+          1205.8375608622475
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.01332830882132896,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8445",
+      "name": "right tenth rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8445.stl",
+      "original_size": 1550584,
+      "sha256": "74b03c2cd1d227d262d848aa0564b2022f1944bcaf6d3b469cceb5310da07c70",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8445.stl",
+      "original_triangles": 31010,
+      "original_vertices": 15507,
+      "original_bounds": [
+        [
+          -127.89600372314453,
+          -121.2760009765625,
+          1025.3699951171875
+        ],
+        [
+          -18.57080078125,
+          -15.363100051879883,
+          1177.199951171875
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 8682,
+      "vertices": 4343,
+      "bounds": [
+        [
+          -127.89881060151055,
+          -121.27759829096136,
+          1025.3437417977789
+        ],
+        [
+          -18.57360960815114,
+          -15.356789111113828,
+          1177.1980089327362
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.02625331940862452,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8472",
+      "name": "left tenth rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8472.stl",
+      "original_size": 1587984,
+      "sha256": "73ceca00c9334232a2ee2221eb03fbc75f7b37cfc45e3762dc867571e1ca67b9",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8472.stl",
+      "original_triangles": 31758,
+      "original_vertices": 15881,
+      "original_bounds": [
+        [
+          16.265600204467773,
+          -121.24099731445312,
+          1025.4100341796875
+        ],
+        [
+          125.58599853515625,
+          -15.36460018157959,
+          1177.18994140625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 8892,
+      "vertices": 4448,
+      "bounds": [
+        [
+          16.260383380847177,
+          -121.250610951427,
+          1025.4154265273896
+        ],
+        [
+          125.58451110245642,
+          -15.367628564525944,
+          1177.1815164420711
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.009613636973881512,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8531",
+      "name": "right eleventh rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8531.stl",
+      "original_size": 1121484,
+      "sha256": "e2bc61ccb59923b00048f093cb5d105c5a4a03f5d4cabce2be147df0192af269",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8531.stl",
+      "original_triangles": 22428,
+      "original_vertices": 11216,
+      "original_bounds": [
+        [
+          -116.5260009765625,
+          -100.69499969482422,
+          1012.2999877929688
+        ],
+        [
+          -19.881799697875977,
+          -22.10110092163086,
+          1140.1199951171875
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3252,
+      "bounds": [
+        [
+          -116.52702457166372,
+          -100.70370858139655,
+          1012.3001735543115
+        ],
+        [
+          -19.887391947725362,
+          -22.10851705100434,
+          1140.1144372995755
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.008708886572335928,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8532",
+      "name": "left eleventh rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8532.stl",
+      "original_size": 1141384,
+      "sha256": "1e744600b93e628619746faa6921a3b72b955c437dc4b35a1dbff0421776ac6b",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8532.stl",
+      "original_triangles": 22826,
+      "original_vertices": 11415,
+      "original_bounds": [
+        [
+          17.576000213623047,
+          -100.68399810791016,
+          1012.3099975585938
+        ],
+        [
+          114.21299743652344,
+          -22.102699279785156,
+          1140.1099853515625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3252,
+      "bounds": [
+        [
+          17.576604608472458,
+          -100.68221074627976,
+          1012.3113704796183
+        ],
+        [
+          114.21206133490898,
+          -22.09688466510152,
+          1140.1084642537394
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.005814614683636421,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8533",
+      "name": "right twelfth rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8533.stl",
+      "original_size": 663184,
+      "sha256": "eb47b3d7b6b8440a90fe27f333c8f30f72c6ae82694f4d0737ca6279b04e0b74",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8533.stl",
+      "original_triangles": 13262,
+      "original_vertices": 6633,
+      "original_bounds": [
+        [
+          -83.34049987792969,
+          -74.88899993896484,
+          1009.8400268554688
+        ],
+        [
+          -19.419300079345703,
+          -31.9153995513916,
+          1104.5999755859375
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3252,
+      "bounds": [
+        [
+          -83.33584474790825,
+          -74.89363720316803,
+          1009.8356796562693
+        ],
+        [
+          -19.417947919345032,
+          -31.91228474113802,
+          1104.599766157998
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.004655130021433251,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA8534",
+      "name": "left twelfth rib",
+      "path": "assets/BodyParts3D_data/stl/FMA8534.stl",
+      "original_size": 686384,
+      "sha256": "47df6f4c18e72581fa78b08aa83326321d8179a3b363743a7e40697f645cd679",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA8534.stl",
+      "original_triangles": 13726,
+      "original_vertices": 6865,
+      "original_bounds": [
+        [
+          18.12980079650879,
+          -74.88040161132812,
+          1009.8499755859375
+        ],
+        [
+          82.02580261230469,
+          -31.914899826049805,
+          1104.5799560546875
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3252,
+      "bounds": [
+        [
+          18.134818896868598,
+          -74.88651783579768,
+          1009.8426175813258
+        ],
+        [
+          82.0278538580848,
+          -31.910668588005187,
+          1104.578295690387
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.007358004611660363,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA9165",
+      "name": "first thoracic vertebra",
+      "path": "assets/BodyParts3D_data/stl/FMA9165.stl",
+      "original_size": 280784,
+      "sha256": "ca7d411ee7e536c64f37ab217a151b9edfa4fbd7fdc80994ddb8e2a895a14cff",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA9165.stl",
+      "original_triangles": 5614,
+      "original_vertices": 2807,
+      "original_bounds": [
+        [
+          -38.214298248291016,
+          -86.97940063476562,
+          1364.3199462890625
+        ],
+        [
+          33.33250045776367,
+          -16.92460060119629,
+          1394.1500244140625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 5614,
+      "vertices": 2807,
+      "bounds": [
+        [
+          -38.214298248291016,
+          -86.97940063476562,
+          1364.3199462890625
+        ],
+        [
+          33.33250045776367,
+          -16.92460060119629,
+          1394.1500244140625
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA9187",
+      "name": "second thoracic vertebra",
+      "path": "assets/BodyParts3D_data/stl/FMA9187.stl",
+      "original_size": 418084,
+      "sha256": "819eee72d2b2582a6ac99757371a451ae22496311cbffbc7fd8a5027c51316a4",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA9187.stl",
+      "original_triangles": 8360,
+      "original_vertices": 4180,
+      "original_bounds": [
+        [
+          -36.96120071411133,
+          -82.09310150146484,
+          1345.02001953125
+        ],
+        [
+          33.03839874267578,
+          -11.337200164794922,
+          1379.5400390625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3250,
+      "bounds": [
+        [
+          -36.9536607847082,
+          -82.08325554311013,
+          1345.02001953125
+        ],
+        [
+          33.03136278330308,
+          -11.336155386438707,
+          1379.5474605525274
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0098459583547168,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA9209",
+      "name": "third thoracic vertebra",
+      "path": "assets/BodyParts3D_data/stl/FMA9209.stl",
+      "original_size": 445584,
+      "sha256": "3fb7d0c13bb268aba5bd60d3ebb6cc8fa0b2c3e265003d103cb126164b89653c",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA9209.stl",
+      "original_triangles": 8910,
+      "original_vertices": 4455,
+      "original_bounds": [
+        [
+          -33.93709945678711,
+          -76.19580078125,
+          1321.3599853515625
+        ],
+        [
+          29.8927001953125,
+          -0.6576619744300842,
+          1361.31005859375
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3250,
+      "bounds": [
+        [
+          -33.94760479134616,
+          -76.19556486591014,
+          1321.3613809994272
+        ],
+        [
+          29.890527666819434,
+          -0.6479828595961958,
+          1361.3057282004004
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.010505334559049118,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA9248",
+      "name": "fourth thoracic vertebra",
+      "path": "assets/BodyParts3D_data/stl/FMA9248.stl",
+      "original_size": 446584,
+      "sha256": "807493e20e64589561133744080d1d1259417b54a355f03b302aac2deb6aa2d9",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA9248.stl",
+      "original_triangles": 8930,
+      "original_vertices": 4465,
+      "original_bounds": [
+        [
+          -34.91419982910156,
+          -69.8207015991211,
+          1297.699951171875
+        ],
+        [
+          33.60200119018555,
+          -0.0680840015411377,
+          1341.5699462890625
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3250,
+      "bounds": [
+        [
+          -34.928508522435436,
+          -69.81887963160698,
+          1297.699951171875
+        ],
+        [
+          33.613199465502476,
+          -0.0680840015411377,
+          1341.5699462890625
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.014308693333873634,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA9922",
+      "name": "fifth thoracic vertebra",
+      "path": "assets/BodyParts3D_data/stl/FMA9922.stl",
+      "original_size": 491784,
+      "sha256": "c4d79d935d42cebc31350995d2b1270aa33c9d00afab8b965ac9571dbca89e86",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA9922.stl",
+      "original_triangles": 9834,
+      "original_vertices": 4917,
+      "original_bounds": [
+        [
+          -37.243099212646484,
+          -66.10279846191406,
+          1265.31005859375
+        ],
+        [
+          32.29909896850586,
+          -1.1176300048828125,
+          1317.800048828125
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3250,
+      "bounds": [
+        [
+          -37.24387923119523,
+          -66.10279846191406,
+          1265.3149730610808
+        ],
+        [
+          32.29186237181445,
+          -1.1176300048828125,
+          1317.800048828125
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.007236596691406305,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA9945",
+      "name": "sixth thoracic vertebra",
+      "path": "assets/BodyParts3D_data/stl/FMA9945.stl",
+      "original_size": 244884,
+      "sha256": "591757ab8228e95d93733e276f424b240ce9e050cf7bf7ec10775c35004f908b",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA9945.stl",
+      "original_triangles": 4896,
+      "original_vertices": 2448,
+      "original_bounds": [
+        [
+          -37.39339828491211,
+          -65.53880310058594,
+          1229.25
+        ],
+        [
+          32.39310073852539,
+          -0.9102410078048706,
+          1290.6400146484375
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 4896,
+      "vertices": 2448,
+      "bounds": [
+        [
+          -37.39339828491211,
+          -65.53880310058594,
+          1229.25
+        ],
+        [
+          32.39310073852539,
+          -0.9102410078048706,
+          1290.6400146484375
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    },
+    {
+      "id": "FMA9968",
+      "name": "seventh thoracic vertebra",
+      "path": "assets/BodyParts3D_data/stl/FMA9968.stl",
+      "original_size": 537084,
+      "sha256": "e1ee58047e8e28646aeb1d94a4afa20395aed9573509de6a659db31ddfa8b8fd",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA9968.stl",
+      "original_triangles": 10740,
+      "original_vertices": 5370,
+      "original_bounds": [
+        [
+          -37.68410110473633,
+          -67.2063980102539,
+          1202.22998046875
+        ],
+        [
+          34.036399841308594,
+          -2.732719898223877,
+          1262.72998046875
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 6500,
+      "vertices": 3250,
+      "bounds": [
+        [
+          -37.67534475854891,
+          -67.19120145221322,
+          1202.232727651992
+        ],
+        [
+          34.04056098249681,
+          -2.7266235523560414,
+          1262.72998046875
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.015196558040685204,
+      "simplification": "quadric edge collapse"
+    },
+    {
+      "id": "FMA9991",
+      "name": "eighth thoracic vertebra",
+      "path": "assets/BodyParts3D_data/stl/FMA9991.stl",
+      "original_size": 260384,
+      "sha256": "80b1dc4d2ef0c3e2828d9fb56c4f079d3b8007531c0ac21069f9e47bc784bb0f",
+      "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl/FMA9991.stl",
+      "original_triangles": 5206,
+      "original_vertices": 2603,
+      "original_bounds": [
+        [
+          -34.62810134887695,
+          -72.1447982788086,
+          1173.699951171875
+        ],
+        [
+          32.61130142211914,
+          -0.7810779809951782,
+          1233.2099609375
+        ]
+      ],
+      "layer": "skeleton",
+      "triangles": 5206,
+      "vertices": 2603,
+      "bounds": [
+        [
+          -34.62810134887695,
+          -72.1447982788086,
+          1173.699951171875
+        ],
+        [
+          32.61130142211914,
+          -0.7810779809951782,
+          1233.2099609375
+        ]
+      ],
+      "bounds_max_abs_change_mm": 0.0,
+      "simplification": "none (already within face budget)"
+    }
+  ],
+  "coordinate_system": {
+    "units": "millimeters (inferred from adult anatomical dimensions)",
+    "x_positive": "subject left",
+    "y_positive": "posterior",
+    "z_positive": "superior",
+    "transform_to_Y_up": "x=x, y=z, z=-y; determinant +1"
+  },
+  "modifications": "Selected upper-body structures. STL indexed by welding coincident vertices to 5 decimal places in millimeter coordinates. Quadric edge collapse simplification where stated per mesh. Original coordinate frame and dimensions retained. GLB stores indexed positions; viewer should compute smooth vertex normals. Applied illustrative PBR colors. Exported GLB. No anatomical features added or repositioned.",
+  "license": "CC BY-SA 2.1 Japan",
+  "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan. STL conversion by Kevin Mattheus Moerman. GLB conversion and simplification for Scapula app.",
+  "sources": [
+    "https://github.com/Kevin-Mattheus-Moerman/BodyParts3D",
+    "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+    "https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en",
+    "https://doi.org/10.1093/nar/gkn613"
+  ],
+  "atlas_limits": "One adult male atlas; not personalized, not clinically validated; source is display geometry, not a biomechanical muscle simulation. Serratus has non-watertight areas; source cartilage contains small disconnected geometry.",
+  "files": {
+    "anatomy.glb": {
+      "bytes": 19653036,
+      "sha256": "f92f08395b5cf749e54ead789d0e13e291657a4cedec1e99075b6a7b8a967518"
+    },
+    "bones.glb": {
+      "bytes": 8571476,
+      "sha256": "2b1aa5be586d0d1c73f2a0bfc1422784df5b6795b9f2e3126f3d502f699f683d"
+    },
+    "muscles.glb": {
+      "bytes": 11081544,
+      "sha256": "68184984c63a80804bb0967cd09475097fc390f6bfbf143cfcc6f5b4f901b438"
+    }
+  }
+}
