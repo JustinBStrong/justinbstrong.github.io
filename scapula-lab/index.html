@@ -15,7 +15,7 @@
 <main>
  <aside class="left">
   <section id="practiceMenu"><div class="sectionhead"><h2>Your exercises</h2><a id="program" class="mini" href="https://justinbstrong.github.io/workout/" target="_blank" rel="noopener">Program</a></div><div id="exercises"></div></section>
-  <section id="researchMenu" hidden><h2>Arm path</h2><div id="trials"></div><h3>Load in the study</h3><div class="switch"><button data-load="01">Unloaded</button><button data-load="21">2 kg</button></div><p class="note">The same participant performed each trial. The two loads have different timing.</p></section>
+  <section id="researchMenu" hidden><h2>Arm path</h2><div id="trials"></div><h3>Load in the study</h3><div class="switch"><button data-load="01">Unloaded</button><button data-load="21">2 kg</button></div><p class="note">Same participant in each trial (Belli et al., 2023). Unloaded and 2 kg trials have different timing.</p></section>
   <section id="atlasMenu" hidden><h2>Study side</h2><div class="switch"><button data-side="right">Right</button><button data-side="left">Left</button><button data-side="both">Both</button></div><p class="note">Right and left refer to the model. The rib cage stays visible for orientation.</p></section>
   <details id="layers" open><summary>Anatomy layers</summary><div id="layerList"></div>
    <label class="fade">Bone opacity <output id="fadeVal">100%</output></label><input id="opacity" type="range" min="12" max="100" value="100" aria-label="Bone opacity">
@@ -24,7 +24,7 @@
   <p id="method" class="note"></p>
  </aside>
  <div id="middle">
-  <div class="sceneHead"><div class="kicker" id="kicker">3D ILLUSTRATION</div><h1 id="title">Push-up plus</h1><p id="subtitle"></p><div class="sceneActions"><a id="video" class="demo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9Z"/></svg>Form video</a><button class="icon" id="expand" title="Expand or restore viewer" aria-label="Expand or restore viewer"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div>
+  <div class="sceneHead"><div class="kicker" id="kicker">3D ILLUSTRATION</div><h1 id="title">Push-up plus</h1><p id="subtitle"></p><div class="sceneActions"><div id="variantSwitch" class="switch variantBar" role="group" aria-label="Form comparison"><button data-variant="good" aria-pressed="true" title="Controlled scapular glide">Proper form</button><button data-variant="comp" aria-pressed="false" title="Illustrative shrug / winging contrast">Compensation</button></div><a id="video" class="demo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9Z"/></svg>Form video</a><button class="icon" id="expand" title="Expand or restore viewer" aria-label="Expand or restore viewer"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div>
   <div class="cameraBar" role="group" aria-label="Camera controls">
    <div class="dragTools" role="group" aria-label="Drag mode">
     <button id="rotateMode" aria-pressed="true" title="Drag to rotate (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.4 17A9 9 0 0 1 5.6 6L8 4M8 4H3m5 0v5m10.6-2a9 9 0 0 1-.2 11L16 20m0 0h5m-5 0v-5"/><circle cx="12" cy="12" r="3.6"/></svg>Rotate</button>
@@ -42,7 +42,7 @@
    <div id="loading" role="status">Preparing 3D view…</div>
    <svg id="leaders" aria-hidden="true"></svg><div id="pins" aria-hidden="true"></div>
    <div id="traceKey" hidden><i></i><span id="traceText"></span></div>
-   <div class="sceneOptions"><button id="labels">Labels</button><button id="compare">Start outline</button><button id="focus">Blade close-up</button></div>
+   <div class="sceneOptions"><button id="labels">Labels</button><button id="compare">Trace blade tip</button><button id="focus">Blade close-up</button></div>
   </div>
   <div class="views"><div id="angles"></div><span id="hint"></span></div>
   <section id="player">
@@ -53,27 +53,53 @@
  </div>
  <aside class="right">
   <section id="guide">
+   <div id="compBanner" hidden><h3 id="compTitle"></h3><p id="compText"></p><button id="backGood" class="thin mini">Switch back to proper form</button></div>
    <div class="kicker" id="stepTag"></div><h2 id="action"></h2><p id="cue"></p>
    <div id="watch"><h3>Watch for</h3><p id="avoid"></p></div>
    <a id="demo" class="demo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor"/></svg>Watch the real movement</a><div id="variant" class="note"></div>
    <div id="evidence"></div>
   </section>
-  <section id="research" hidden><div class="kicker">COMPUTED MUSCLE CONTROL</div><h2>Estimated activation</h2><p>Watch the three serratus paths as the arm rises and lowers. Select a row to trace that part in 3D.</p><div id="bars"></div><div class="note">Model scale from 0 to 1. A low estimate can still involve effort. The values describe one simulation. They are not personal targets.</div><div id="profile"></div><div id="insight"></div></section>
-  <section id="atlas" hidden><div class="kicker">DEEP CHEST MUSCLE</div><h2>Serratus anterior</h2><p>Look for the sawtooth slips along the side of the chest. They wrap around the outside of the ribs and pass beneath the shoulder blade.</p><h3>Where it starts</h3><p>Usually the upper eight or nine ribs. The number of slips varies.</p><h3>Where it attaches</h3><p>On the rib-facing side of the blade’s inner edge, including the upper and lower corners.</p><h3>Connect it to your reach</h3><p>As you reach, the blade slides away from the spine. When you lift your arm, serratus works with trapezius to turn the socket upward and help the blade tilt back.</p><div class="note">BodyParts3D © The Database Center for Life Science. Adapted from Kevin Mattheus Moerman’s meshes under <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>.</div></section>
-  <button id="atlasLink" class="thin">Explore the full muscle in 3D</button>
+  <section id="research" hidden>
+   <div class="kicker">RMR SOLVER · GH STABILITY</div><h2>Estimated activation</h2>
+   <p>Select any muscle below to highlight its path in 3D and inspect its activation curve across the raise and return.</p>
+   <div id="bars"></div>
+   <div class="note">Model scale 0–1 from Belli et al. (2023) Rapid Muscle Redundancy solver with glenohumeral joint stability enforced. Model estimates differ from raw surface EMG and are not personal targets.</div>
+   <div id="profile"></div><div id="insight"></div>
+  </section>
+  <section id="atlas" hidden>
+   <div class="kicker">BROAD LATERAL CHEST SHEET</div><h2>Serratus anterior</h2>
+   <p>Serratus anterior is a continuous, fan-shaped sheet — not just a few cords. Eight or nine fleshy sawtooth slips arise from the lateral ribs, wrap around the chest, and tuck <em>underneath</em> the shoulder blade.</p>
+   <h3>Origins &amp; insertion</h3>
+   <p><strong>Origins:</strong> outer surfaces of ribs 1–8 (sometimes 9). <strong>Insertion:</strong> the entire rib-facing (anterior) medial border of the scapula, densest at the inferior angle.</p>
+   <h3>Three functional divisions</h3>
+   <p><strong>Superior (ribs 1–2):</strong> rotation pivot. <strong>Middle (ribs 2–4):</strong> main retractor-opposing protractor. <strong>Inferior (ribs 5–8/9):</strong> largest portion driving overhead upward rotation and posterior tilt.</p>
+   <div class="infoCard">
+    <h3>Are there other “serratus” muscles?</h3>
+    <p>Yes — <strong>serratus posterior superior</strong> (C7–T3 → ribs 2–5) and <strong>serratus posterior inferior</strong> (T11–L2 → ribs 9–12) share the sawtooth name, but sit on the back/spine and <em>do not attach to the scapula</em>.</p>
+    <button id="showSpost" class="thin mini">Show posterior serratus in 3D</button>
+   </div>
+   <div class="infoCard">
+    <h3>Key scapular antagonists</h3>
+    <p><strong>Pectoralis minor</strong> pulls the coracoid anteriorly (contributing to anterior tilt when tight). <strong>Rhomboids</strong> &amp; <strong>levator scapulae</strong> retract and downwardly rotate the blade.</p>
+    <button id="showStab" class="thin mini">Show pec minor, rhomboids &amp; levator</button>
+   </div>
+   <div class="note" style="margin-top:14px">BodyParts3D © The Database Center for Life Science. 97 structures adapted from Kevin Mattheus Moerman’s meshes under <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>.</div>
+  </section>
+  <button id="atlasLink" class="thin">Explore the full 97-part Anatomy atlas</button>
  </aside>
 </main>
 <dialog id="about"><div class="dialogtitle"><h2>Where the examples come from</h2><button aria-label="Close" id="close">×</button></div><div class="body">
-<h3>Using the form guide</h3><p>Each drill pairs a <a href="https://justinbstrong.github.io/workout/" target="_blank">program cue</a> with a linked Physitrack demonstration. Use the video for whole-body form and the 3D view for the shoulder action. Click a phase to pause there, or slow playback to study the transitions. The examples focus on the serratus-related part of the exercise. Different equipment and loads can change recruitment.</p>
-<p>The four drills are authored teaching examples made with the OpenSim shoulder model. They use joint constraints, with the opposite side mirrored for bilateral drills. Wrist points stand in for the hands on the handles. On the wall, a small gap leaves room for soft tissue around the forearm. The trunk is rigid and the hands, head, lower body and cable forces are omitted. The drills illustrate key movements. Their exact paths, ranges and timing have not been clinically validated. Use a physiotherapist’s assessment to choose the cues and range that fit you. Stop if symptoms worsen or you develop tingling or numbness.</p>
-<h3>What muscle activity means</h3><p>In the form guide, coral identifies the three paths used to represent serratus. These are simplified lines of pull with added thickness for visibility. Labels can point to structures hidden behind bone. Use Anatomy to see the actual shape of the muscle. The press and plus use different brightness levels to indicate the group comparison. The hold and return use a neutral color. The other drills use a constant color. A muscle can be active while lengthening or holding still. A visible shoulder movement alone cannot tell you which muscles are active.</p>
-<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4968519/" target="_blank">Push-up and plus phases</a> · Surface EMG in 13 healthy men, averaged across tested conditions. The percentages use each muscle’s own maximal isometric reference. The support and hand positions differ from handles.</li>
-<li><a href="https://pubmed.ncbi.nlm.nih.gov/17193867/" target="_blank">Hardwick et al. · Wall slide</a> · EMG during arm elevation in 20 healthy participants. The lift-off itself was not measured.</li>
-<li><a href="https://pubmed.ncbi.nlm.nih.gov/10569366/" target="_blank">Decker et al. · Serratus punch and dynamic hug</a> · Exercise comparisons in 20 healthy participants.</li>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6849091/" target="_blank">Neumann and Camargo · Serratus anatomy and function</a> · Muscle attachments, force couples and reaching.</li>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8805107/" target="_blank">Sciascia and Kibler · Scapular dyskinesis</a> · Individual assessment matters. Dyskinesis alone does not establish serratus weakness.</li></ul>
-<h3>Arm raises and the 3D model</h3><p>The arm raises replay OpenSim simulations tracking a single participant’s recorded movement. The activation values come from the published computed muscle control results, sampled alongside each pose. They are model estimates, separate from the EMG studies above. Neither load is a training recommendation.</p>
-<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6856649/" target="_blank">Seth, Dong, Matias and Delp (2019)</a> developed the thoracoscapular model. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10688910/" target="_blank">Belli et al. (2023)</a> modified and studied it. Adapted <a href="https://github.com/ComputationalBiomechanicsLab/rmr-solver" target="_blank">geometry and data</a> © 2023 Belli, Joshi, Prendergast, Beck, Della Santina, Peternel and Seth, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>. Models converted to browser meshes, color coded and animated. <a href="assets/LICENSE_data.txt" target="_blank">Data license</a>.</p>
-<h3>Detailed anatomy</h3><p>The separate anatomy view uses a static atlas of one adult male. BodyParts3D © The Database Center for Life Science, via Kevin Mattheus Moerman’s STL conversion. Selected, simplified and recolored meshes under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank">CC BY-SA 2.1 Japan</a>. Atlas and OpenSim geometry represent different bodies. <a href="assets/LICENSE_geometry.md" target="_blank">Attribution and changes</a> · <a href="assets/anatomy.glb" download>Atlas file</a> · <a href="assets/asset-manifest.json" target="_blank">Structure list</a>.</p>
+<h3>Using the form guide</h3><p>Each drill pairs a <a href="https://justinbstrong.github.io/workout/" target="_blank">program cue</a> with a linked Physitrack demonstration. Use the video for whole-body form and the 3D view for the scapulothoracic action. Click a phase to pause, slow playback, or switch between <strong>Proper form</strong> and <strong>Compensation</strong> to contrast flush scapular glide against common upper-trap shrugging and anterior tilt / medial-border winging.</p>
+<p>The six drills (and their illustrative compensation contrasts) are authored teaching animations built on the OpenSim thoracoscapular shoulder model with enforced acromioclavicular joint constraints and thoracic-ellipsoid gliding. The opposite side is mirrored for bilateral drills, and the trunk is rigid while hands, head, lower body, and external cable/dumbbell loads are omitted. Their exact paths and ranges have <strong>not been independently clinically validated</strong>. Work with a physiotherapist to pick cues and ranges for your own shoulder, and stop if pain worsens or you notice tingling or numbness.</p>
+<h3>Serratus fan sheet vs. solver paths &amp; muscle shading</h3><p>In the animated views, the 8-slip coral fan sheet is interpolated continuously across OpenSim’s three rib-wrapped serratus lines of action (<code>SerratusAnterior_S</code>, <code>_M</code>, <code>_I</code>) and projected onto the model’s thoracic wrap ellipsoid so you can see the broad rib-wrapping shape in motion. Check <em>3 OpenSim paths only</em> in Anatomy layers to inspect the raw solver lines, or open the <strong>Anatomy</strong> tab to inspect the static BodyParts3D human scan mesh.</p>
+<p>In <strong>Push-up plus</strong>, Press vs. Plus brightness reflects the Gioftsos et al. (2016) group EMG comparison shown in the table. Across the other five drills (and Compensation contrasts), muscle brightness is <strong>qualitative mechanical-role shading</strong> (highlighting prime concentric vs. eccentric or compensating groups) — <strong>not</strong> measured %MVIC EMG.</p>
+<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4968519/" target="_blank">Gioftsos et al. (2016) · Push-up and plus phases</a> · Surface EMG in 13 healthy men (%MVIC), averaged across tested surfaces and hand positions.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/17193867/" target="_blank">Hardwick et al. (2006) · Wall slide</a> · Serratus EMG at 90°, 120° and 140° elevation in 20 healthy adults (did not measure lift-off).</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/10569366/" target="_blank">Decker et al. (1999) · Serratus punch and dynamic hug</a> · Middle serratus EMG comparisons in 20 healthy adults.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2841046/" target="_blank">Braman et al. (2009) · Overhead scapular kinematics</a> · Bone-pin 3D upward rotation, posterior tilt, and late scapular external rotation.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6849091/" target="_blank">Neumann &amp; Camargo (2019) · Serratus anatomy and kinesiology</a> · Attachments, three functional divisions, force couples, and scapular dyskinesis.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8805107/" target="_blank">Sciascia &amp; Kibler (2022) · Scapular dyskinesis</a> · Dyskinesis describes altered motion rather than a single diagnosis.</li></ul>
+<h3>Arm raises and the RMR solver</h3><p>The <strong>Arm raises</strong> tab replays synchronized OpenSim inverse kinematics and published <strong>Rapid Muscle Redundancy (RMR) solver with glenohumeral joint stability enforced</strong> from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10688910/" target="_blank">Belli et al. (2023)</a>, built on the thoracoscapular model of <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6856649/" target="_blank">Seth, Dong, Matias and Delp (2019)</a>. Using RMR with glenohumeral stability avoids unconstrained CMC artifacts (such as flatlined lower trapezius) and exports 11 scapular muscles including rhomboids, levator scapulae, and pectoralis minor. Adapted <a href="https://github.com/ComputationalBiomechanicsLab/rmr-solver" target="_blank">geometry and data</a> © 2023 Belli et al., <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>. <a href="assets/LICENSE_data.txt" target="_blank">Data license</a>.</p>
+<h3>Detailed anatomy (97 structures)</h3><p>The separate <strong>Anatomy</strong> tab uses a static adult male atlas from BodyParts3D © The Database Center for Life Science (via Kevin Mattheus Moerman’s STL conversion), including serratus anterior, serratus posterior superior &amp; inferior, pectoralis minor, rhomboids major &amp; minor, levator scapulae, trapezius, superficial shoulder muscles, and upper skeleton. Selected, simplified, and recolored under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>. Atlas and OpenSim geometry represent different bodies. <a href="assets/LICENSE_geometry.md" target="_blank">Attribution and changes</a> · <a href="assets/anatomy.glb" download>Atlas file</a> · <a href="assets/asset-manifest.json" target="_blank">Structure list</a>.</p>
 </div></dialog>
 <script type="module" src="app.js"></script></body></html>

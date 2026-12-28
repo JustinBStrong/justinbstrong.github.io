@@ -3,8 +3,8 @@ import {OrbitControls} from './vendor/OrbitControls.js'
 import {GLTFLoader} from './vendor/GLTFLoader.js'
 
 const $=id=>document.getElementById(id),v=(...a)=>new T.Vector3(...a)
-const coral='#e95232',mint='#149b89',ice='#327bce'
-const mat=(color,options={})=>new T.MeshStandardMaterial({color,roughness:.65,side:T.DoubleSide,...options})
+const coral='#e14d30',mint='#179d86',ice='#2a72bd',plum='#7c52a8',amber='#c97b1e',olive='#6c7f67'
+const mat=(color,options={})=>new T.MeshStandardMaterial({color,roughness:.62,side:T.DoubleSide,...options})
 const arr=async id=>{const res=await fetch('./assets/'+id+'.json');if(!res.ok)throw Error('Unable to load '+id);return res.json()}
 function add(parent,geo,m){const mesh=new T.Mesh(geo,m);parent.add(mesh);return mesh}
 function boneMaterial(id){return mat(id==='scapula'?'#1ba58e':id==='clavicle'?'#d4b47e':'#d6c4a5')}
@@ -16,7 +16,9 @@ const toPose=(object,b,c,f)=>{
  object.position.fromArray(b).lerp(v().fromArray(c),f)
  object.quaternion.fromArray(b,3).slerp(new T.Quaternion().fromArray(c,3),f)
 }
-function lineMesh(parent,color,radius){
+// Fusiform muscle-path tube with symmetric tendon tapering at both attachment ends
+// (fixes prior one-sided scapula-only taper that inverted trapezius attachments).
+function lineMesh(parent,color,radius,scapAtStart=false){
  const radial=8,n=24,pos=new T.BufferAttribute(new Float32Array(n*radial*3),3)
  const geo=new T.BufferGeometry(),ix=[]
  for(let i=0;i<n-1;i++)for(let k=0;k<radial;k++){
@@ -24,7 +26,7 @@ function lineMesh(parent,color,radius){
   ix.push(a,b,a+radial,b,b+radial,a+radial)
  }
  geo.setAttribute('position',pos);geo.setIndex(ix)
- const mesh=add(parent,geo,mat(color,{emissive:color,emissiveIntensity:.16}))
+ const mesh=add(parent,geo,mat(color,{emissive:color,emissiveIntensity:.14}))
  mesh.frustumCulled=false
  const points=Array.from({length:n},()=>v())
  mesh.sample=i=>points[i].clone()
@@ -35,10 +37,11 @@ function lineMesh(parent,color,radius){
    const axis=v().subVectors(points[Math.min(i+1,n-1)],points[Math.max(i-1,0)]).normalize()
    if(i===0&&Math.abs(axis.y)>.98)normal.set(1,0,0)
    const bin=v().crossVectors(axis,normal).normalize();normal.crossVectors(bin,axis).normalize()
+   const scapTaper=scapAtStart?(.12+.88*T.MathUtils.smoothstep(i,0,4)):(.12+.88*T.MathUtils.smoothstep(n-1-i,0,4))
+   const belly=.18+.82*Math.pow(Math.sin(Math.PI*i/(n-1)),.45)
+   const r=radius*width*scapTaper*belly
    for(let k=0;k<radial;k++){
-    // Narrow the illustrative tube near the origin on the thin scapula.
-    const taper=.05+.95*T.MathUtils.smoothstep(i,0,6)
-    const theta=2*Math.PI*k/radial,r=radius*width*taper*(.12+.88*Math.pow(Math.sin(Math.PI*i/(n-1)),.42))
+    const theta=2*Math.PI*k/radial
     const p=points[i].clone().addScaledVector(normal,Math.cos(theta)*r).addScaledVector(bin,Math.sin(theta)*r)
     pos.setXYZ(i*radial+k,p.x,p.y,p.z)
    }
@@ -47,6 +50,110 @@ function lineMesh(parent,color,radius){
  }
  return mesh
 }
+
+// Anatomical 8-slip serratus anterior fan interpolated continuously across OpenSim's 3 rib-wrapped
+// divisions (Superior=6, Middle=5, Inferior=4) and projected cleanly onto the OpenSim Thorax wrap ellipsoid.
+const FAN_SLIPS=[
+ {v:0.00,div:6,w:.0078,t:.0026},
+ {v:0.14,div:6,w:.0086,t:.0027},
+ {v:0.28,div:5,w:.0098,t:.0029},
+ {v:0.42,div:5,w:.0106,t:.0030},
+ {v:0.56,div:5,w:.0108,t:.0031},
+ {v:0.70,div:4,w:.0114,t:.0032},
+ {v:0.85,div:4,w:.0116,t:.0032},
+ {v:1.00,div:4,w:.0108,t:.0031}
+]
+function serratusFanGroup(parent,wrap){
+ const group=new T.Group();parent.add(group)
+ const radial=8,n=24
+ const wrapCenter=v(...wrap.translation)
+ const wrapQuat=new T.Quaternion().setFromEuler(new T.Euler(...wrap.rotation,'XYZ'))
+ const wrapQuatInv=wrapQuat.clone().invert()
+ const [ax,ay,az]=wrap.dimensions
+ const slips=FAN_SLIPS.map((spec)=>{
+  const pos=new T.BufferAttribute(new Float32Array(n*radial*3),3)
+  const geo=new T.BufferGeometry(),ix=[]
+  for(let i=0;i<n-1;i++)for(let k=0;k<radial;k++){
+   const a=i*radial+k,b=i*radial+(k+1)%radial
+   ix.push(a,b,a+radial,b,b+radial,a+radial)
+  }
+  geo.setAttribute('position',pos);geo.setIndex(ix)
+  const mesh=add(group,geo,mat(coral,{roughness:.58,emissive:coral,emissiveIntensity:.14}))
+  mesh.frustumCulled=false
+  const pts=Array.from({length:n},()=>v()),norms=Array.from({length:n},()=>v())
+  return {spec,mesh,geo,pos,pts,norms}
+ })
+ const invTh=new T.Matrix4(),thQuat=new T.Quaternion(),tmp=v(),pS=v(),pM=v(),pI=v(),axis=v(),tan=v(),outN=v(),ell=v()
+ const update=(a,b,f,thoraxObj)=>{
+  thoraxObj.updateMatrix()
+  invTh.copy(thoraxObj.matrix).invert()
+  thQuat.copy(thoraxObj.quaternion)
+  for(const slip of slips){
+   const {v:sv,w:baseW,t:baseT}=slip.spec
+   // Quadratic Lagrange interpolation through S(v=0), M(v=0.5), I(v=1)
+   const wS=(1-sv)*(1-2*sv),wM=4*sv*(1-sv),wI=sv*(2*sv-1)
+   for(let i=0;i<n;i++){
+    pS.fromArray(a.p[6][i]).lerp(tmp.fromArray(b.p[6][i]),f)
+    pM.fromArray(a.p[5][i]).lerp(tmp.fromArray(b.p[5][i]),f)
+    pI.fromArray(a.p[4][i]).lerp(tmp.fromArray(b.p[4][i]),f)
+    const pt=slip.pts[i]
+    pt.set(
+     wS*pS.x+wM*pM.x+wI*pI.x,
+     wS*pS.y+wM*pM.y+wI*pI.y,
+     wS*pS.z+wM*pM.z+wI*pI.z
+    )
+    // Project onto Thorax wrap ellipsoid so interpolated slips hug the curved rib cage
+    // without clipping ribs or floating far off the anterior chest wall.
+    ell.copy(pt).applyMatrix4(invTh).sub(wrapCenter).applyQuaternion(wrapQuatInv)
+    const rx=ell.x/ax,ry=ell.y/ay,rz=ell.z/az
+    const r=Math.hypot(rx,ry,rz)||1
+    if(i>=2&&i<=22&&r<1.022)ell.multiplyScalar(1.022/r)
+    else if(i>=17&&r>1.08){
+     const blend=(i-16)/7
+     ell.multiplyScalar(T.MathUtils.lerp(r,1.06,blend*.62)/r)
+    }
+    // Outward ellipsoid surface normal in ground space
+    outN.set(ell.x/(ax*ax),ell.y/(ay*ay),ell.z/(az*az)).normalize().applyQuaternion(wrapQuat).applyQuaternion(thQuat)
+    slip.norms[i].copy(outN)
+    // Back to ground space
+    pt.copy(ell).applyQuaternion(wrapQuat).add(wrapCenter).applyMatrix4(thoraxObj.matrix)
+    // Tuck medial insertion slightly onto the costal (rib-facing) surface so nothing pokes dorsally through the scapula
+    if(i<6){
+     const tuck=(1-T.MathUtils.smoothstep(i,0,5))*.0032
+     pt.addScaledVector(outN,-tuck)
+    }
+   }
+   for(let i=0;i<n;i++){
+    axis.subVectors(slip.pts[Math.min(i+1,n-1)],slip.pts[Math.max(i-1,0)]).normalize()
+    const nrm=slip.norms[i]
+    tan.crossVectors(axis,nrm).normalize()
+    // Re-orthogonalize outward normal
+    outN.crossVectors(tan,axis).normalize()
+    // Continuous sheet in the posterior/mid belly (i=2..14), tapering cleanly into sawtooth digitations on ribs (i=15..23)
+    const u=i/(n-1)
+    const scapTaper=.35+.65*T.MathUtils.smoothstep(i,0,4)
+    const ribDigitation=u>.62?(1-.76*Math.pow((u-.62)/.38,1.35)):1
+    const hw=baseW*scapTaper*ribDigitation
+    const ht=baseT*(.35+.65*Math.pow(Math.sin(Math.PI*u),.45))*(i<5?.62:1)
+    for(let k=0;k<radial;k++){
+     const theta=2*Math.PI*k/radial
+     const px=slip.pts[i].x+tan.x*Math.cos(theta)*hw+outN.x*Math.sin(theta)*ht
+     const py=slip.pts[i].y+tan.y*Math.cos(theta)*hw+outN.y*Math.sin(theta)*ht
+     const pz=slip.pts[i].z+tan.z*Math.cos(theta)*hw+outN.z*Math.sin(theta)*ht
+     slip.pos.setXYZ(i*radial+k,px,py,pz)
+    }
+   }
+   slip.pos.needsUpdate=true
+   slip.geo.computeVertexNormals()
+  }
+ }
+ const sample=(divIdx,i)=>{
+  const idx=divIdx===6?0:divIdx===5?3:6
+  return slips[idx].pts[i].clone()
+ }
+ return {group,slips,update,sample}
+}
+
 // The pinned Three.js controls use page coordinates for touches but the
 // cursor zoom expects viewport coordinates. Keep the pinch centered after a scroll.
 export class ModelControls extends OrbitControls {
@@ -58,6 +165,7 @@ export class ModelControls extends OrbitControls {
  // A wheel notch should make a visible change, without a large jump on a trackpad.
  _getZoomScale(delta){return Math.exp(-Math.min(.25,Math.abs(delta)*.00132))}
 }
+
 export class Viewer{
  constructor(){
   this.host=$('viewport')
@@ -162,18 +270,23 @@ export class Viewer{
   if(!this.cache.has(id))this.cache.set(id,id==='anatomy'?new GLTFLoader().loadAsync('./assets/anatomy.glb'):arr(id))
   try{return await this.cache.get(id)}catch(err){this.cache.delete(id);throw err}
  }
- async load(id){
+ async load(id,keepCamera=false){
   this.next=id
-  const atlas=id==='anatomy', [geo,frames]=await Promise.all([this.request(atlas?id:'geometry'),atlas?null:this.request(id)])
+  const atlas=id==='anatomy',[geo,frames]=await Promise.all([this.request(atlas?id:'geometry'),atlas?null:this.request(id)])
   if(id!==this.next)return
   if(this.model)this.root.remove(this.model)
-  this.id=id;this.frames=frames;this.atlas=atlas;this.close=false;this.model=new T.Group();this.root.add(this.model)
-  this.plus=id==='plus';this.research=!!frames?.[0].a;this.selection=-1
+  this.id=id;this.baseId=id.replace(/_comp$/,'');this.isComp=id.endsWith('_comp')
+  this.frames=frames;this.atlas=atlas
+  if(!keepCamera)this.close=false
+  this.model=new T.Group();this.root.add(this.model)
+  this.plus=this.baseId==='plus';this.research=!!frames?.[0].a;this.selection=-1
   this.root.rotation.set(0,0,this.plus?-Math.PI/2:0)
-  this.bones=[];this.paths=[];this.ghosts=[];this.tracks=[];this.items=[];this.rigs=[]
+  this.bones=[];this.paths=[];this.fans=[];this.ghosts=[];this.tracks=[];this.items=[];this.rigs=[]
   if(atlas)this.makeAtlas(geo)
   else this.makeMotion(geo)
-  this.ready=true;this.defaultCamera();this.resize()
+  this.ready=true
+  if(!keepCamera)this.defaultCamera()
+  this.resize()
  }
  makeAtlas(gltf){
   const group=gltf.scene;group.rotation.x=-Math.PI/2;group.position.set(0,-1.24,-.1);group.scale.setScalar(.001)
@@ -182,15 +295,25 @@ export class Viewer{
    if(!obj.isMesh)return
    const id=obj.name,name=gltf.parser.json.meshes.find(m=>m.name===id)?.extras?.name
    if(!name)throw Error('Missing structure label for '+id)
-   const category=['FMA13395','FMA13396'].includes(id)?'blade':['FMA13398','FMA13399'].includes(id)?'sa':
-    ['FMA23130','FMA23131','FMA13322','FMA13323'].includes(id)?'arm':/trapezius/.test(name)?'traps':/dorsi|pectoralis|subscapularis|deltoid/.test(name)?'near':'ribs'
+   const category=['FMA13395','FMA13396'].includes(id)?'blade':
+    ['FMA13398','FMA13399'].includes(id)?'sa':
+    /serratus posterior/.test(name)?'spost':
+    /pectoralis minor/.test(name)?'pmin':
+    /rhomboid|levator scapulae/.test(name)?'rhomb':
+    ['FMA23130','FMA23131','FMA13322','FMA13323'].includes(id)?'arm':
+    /trapezius/.test(name)?'traps':
+    /dorsi|pectoralis major|subscapularis|deltoid/.test(name)?'near':'ribs'
    if(!obj.geometry.attributes.normal)obj.geometry.computeVertexNormals()
-   if(!obj.userData.styled){obj.material=mat(({sa:'#dd573a',blade:mint,near:'#bb7a70',traps:'#5e94cc'})[category]||'#dac8a9');obj.userData.styled=true}
+   if(!obj.userData.styled){
+    const colors={sa:'#dd573a',blade:mint,traps:'#4a85c5',rhomb:plum,pmin:amber,spost:olive,near:'#bb7a70'}
+    obj.material=mat(colors[category]||'#dac8a9')
+    obj.userData.styled=true
+   }
    this.items.push({mesh:obj,category,side:/left/.test(name)?'left':'right'})
   })
  }
  makeMotion(geo){
-  const both=this.plus||['wall','hug'].includes(this.id)
+  const both=this.plus||['wall','hug'].includes(this.baseId)
   if(!this.shapes){
    this.shapes={}
    for(const [key,data] of Object.entries(geo.meshes)){
@@ -199,6 +322,7 @@ export class Viewer{
     this.shapes[key]=g
    }
   }
+  const plusStart=Math.floor((this.frames.length-1)/2)
   for(let i=0;i<(both?2:1);i++){
    const side=new T.Group();this.model.add(side);side.scale.z=i?-1:1
    const rig=geo.bodies.map(()=>new T.Group());side.add(...rig);this.rigs.push(rig)
@@ -214,22 +338,30 @@ export class Viewer{
      const pts=[],bottom=geometry.attributes.position
      let tip=v(0,1,0)
      for(let n=0;n<bottom.count;n++)if(bottom.getY(n)<tip.y)tip.fromBufferAttribute(bottom,n)
-     const start=this.plus?50:0,end=this.research?this.frames.reduce((peak,fr,k)=>fr.b[6][1]>this.frames[peak].b[6][1]?k:peak,0):this.frames.length-1
+     const start=this.plus?plusStart:0
+     const end=this.research?this.frames.reduce((peak,fr,k)=>fr.b[6][1]>this.frames[peak].b[6][1]?k:peak,0):this.frames.length-1
      for(let k=start;k<=end;k+=1){
       const [tr,,sc]=this.frames[k].b
       pts.push(tip.clone().applyQuaternion(new T.Quaternion().fromArray(sc,3)).add(v().fromArray(sc)).sub(v().fromArray(tr)).applyQuaternion(new T.Quaternion().fromArray(tr,3).invert()))
      }
-     const trail=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:'#e38a00',transparent:true,depthTest:false,opacity:.95}))
+     const trail=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:this.isComp?'#c84624':'#e38a00',transparent:true,depthTest:false,opacity:.95}))
      trail.renderOrder=7;track.add(trail)
-     const dot=add(track,new T.SphereGeometry(.0045,12,8),new T.MeshBasicMaterial({color:'#af5f07',transparent:true,depthTest:false}))
+     const dot=add(track,new T.SphereGeometry(.0045,12,8),new T.MeshBasicMaterial({color:this.isComp?'#8f2d14':'#af5f07',transparent:true,depthTest:false}))
      dot.position.copy(pts[0]);dot.renderOrder=8
-     const current=add(rig[2],new T.SphereGeometry(.0068,16,10),new T.MeshBasicMaterial({color:'#e38a00',transparent:true,depthTest:false}))
+     const current=add(rig[2],new T.SphereGeometry(.0068,16,10),new T.MeshBasicMaterial({color:this.isComp?'#c84624':'#e38a00',transparent:true,depthTest:false}))
      current.renderOrder=8;current.position.copy(tip)
      track.userData.dot=current
     }
    }
-   const lines=geo.muscles.map((name,j)=>lineMesh(side,j>=4?coral:ice,j>=4?.006:.0038))
+   // 11 OpenSim muscle paths: 0..3 Trapezius, 4..6 Serratus (solver paths), 7..9 Rhomboids & Levator, 10 Pec minor
+   const lines=geo.muscles.map((name,j)=>{
+    const sa=j>=4&&j<=6,rh=j>=7&&j<=9,pm=j===10
+    const col=sa?coral:rh?plum:pm?amber:ice
+    const rad=sa?.0048:pm?.0052:rh?.0044:.004
+    return lineMesh(side,col,rad,sa)
+   })
    this.paths.push(lines)
+   this.fans.push(serratusFanGroup(side,geo.wrapThorax))
    if(this.plus){
     const rail=mat('#81a6b0'),dark=mat('#44616d')
     const handle=add(side,new T.CylinderGeometry(.014,.014,.18,20),rail);handle.position.set(.465,-.005,.182)
@@ -238,7 +370,7 @@ export class Viewer{
     }
    }
   }
-  if(this.plus||this.id==='wall'){
+  if(this.plus||this.baseId==='wall'){
    const plane=new T.Group();this.model.add(plane)
    plane.rotation.y=Math.PI/2;plane.position.set(this.plus?.537:.296,this.plus?-.09:.11,0)
    const g=new T.PlaneGeometry(.82,this.plus?.68:1)
@@ -252,47 +384,76 @@ export class Viewer{
   if(!this.model||this.atlas)return
   this.model.traverse(n=>{if(n.geometry&&!Object.values(this.shapes).includes(n.geometry))n.geometry.dispose();if(n.material)n.material.dispose()})
  }
+ muscleCategory(j){return j<=3?'traps':j<=6?'sa':j<=9?'rhomb':'pmin'}
  layers(config){
   this.config=config
   if(!this.ready)return
   for(const {mesh,category,side} of this.items){
-   mesh.visible=config[category]&&(!this.atlas||category==='ribs'||this.side==='both'||this.side===side)
+   mesh.visible=!!config[category]&&(!this.atlas||category==='ribs'||this.side==='both'||this.side===side)
    opacity(mesh.material,['ribs','blade','arm'].includes(category)?config.opacity:1)
   }
-  this.paths.forEach(lines=>lines.forEach((m,j)=>m.visible=j>=4?config.sa:config.traps))
+  const showSolver=!!config.solverPaths
+  this.paths.forEach(lines=>lines.forEach((m,j)=>{
+   const cat=this.muscleCategory(j)
+   m.visible=cat==='sa'?(!!config.sa&&showSolver):!!config[cat]
+  }))
+  this.fans.forEach(fan=>{fan.group.visible=!!config.sa&&!showSolver})
   this.ghosts.forEach(g=>g.visible=this.compare&&config.blade)
   this.tracks.forEach(g=>{g.visible=this.compare&&config.blade;g.userData.dot.visible=g.visible})
   this.dirty=true
  }
- animate(pos,phase){
+ roleWeight(j,role){
+  if(!role)return .55
+  if(j>=4&&j<=6)return role.sa??.55
+  if(j===1||j===3)return role.uTrap??.45
+  if(j===0)return role.mTrap??.45
+  if(j===2)return role.lTrap??.45
+  if(j>=7&&j<=9)return role.rhomb??.45
+  if(j===10)return role.pmin??.45
+  return .45
+ }
+ styleMuscle(matObj,baseHex,brightHex,intensity,dimmed){
+  const col=new T.Color(baseHex)
+  if(intensity>.55)col.lerp(new T.Color(brightHex),Math.min(1,(intensity-.55)*1.7))
+  else if(intensity<.45)col.multiplyScalar(.52+intensity*.95)
+  if(dimmed)col.multiplyScalar(.36)
+  matObj.color.copy(col);matObj.emissive.copy(col)
+  matObj.emissiveIntensity=dimmed?.04:.06+Math.max(0,intensity-.2)*.42
+ }
+ animate(pos,role){
   if(!this.ready||this.atlas)return
   const i=pos*(this.frames.length-1),a=this.frames[Math.floor(i)],b=this.frames[Math.ceil(i)],f=i%1
-  const initial=this.frames[this.plus?50:0]
+  const initial=this.frames[this.plus?Math.floor((this.frames.length-1)/2):0]
+  const acts=a.a?a.a.map((x,j)=>T.MathUtils.lerp(x,b.a[j],f)):null
   for(let side=0;side<this.rigs.length;side++){
    this.rigs[side].forEach((obj,j)=>toPose(obj,a.b[j],b.b[j],f))
    toPose(this.tracks[side],a.b[0],b.b[0],f)
    const ghost=this.ghosts[side];toPose(ghost,initial.b[2],initial.b[2],0)
-   // Align the reference to the current thorax, so motion of the body
-   // against the floor does not look like movement of the blade on the ribs.
    const start=new T.Matrix4().compose(v().fromArray(initial.b[0]),new T.Quaternion().fromArray(initial.b[0],3),v(1,1,1))
    const torso=this.rigs[side][0];torso.updateMatrix();ghost.applyMatrix4(torso.matrix.clone().multiply(start.invert()))
    this.paths[side].forEach((line,j)=>{
-    const value=a.a?T.MathUtils.lerp(a.a[j],b.a[j],f):0
-    const chosen=this.selection===j,sa=j>=4
-    line.set(a.p[j],b.p[j],f,chosen?1.38:1)
-    const color=new T.Color(sa?coral:ice)
-    if(a.a)color.lerp(new T.Color(sa?'#ff993c':'#61b9f2'),Math.min(1,value*1.8))
-    if(this.plus&&sa&&phase===0)color.multiplyScalar(.57)
-    if(this.selection>=0&&!chosen)color.multiplyScalar(.35)
-    line.material.color.copy(color);line.material.emissive.copy(color)
-    line.material.emissiveIntensity=a.a?.07+value*.95:this.plus&&phase===2&&sa?.4:.15
+    const chosen=this.selection===j,dimmed=this.selection>=0&&!chosen
+    line.set(a.p[j],b.p[j],f,chosen?1.45:1)
+    const sa=j>=4&&j<=6,rh=j>=7&&j<=9,pm=j===10
+    const base=sa?coral:rh?plum:pm?amber:ice
+    const bright=sa?'#ff8236':rh?'#b56ee8':pm?'#f2a22e':'#5cb3f5'
+    const lvl=acts?Math.min(1,.25+acts[j]*2.1):this.roleWeight(j,role)
+    this.styleMuscle(line.material,base,bright,lvl,dimmed)
    })
+   const fan=this.fans[side]
+   fan.update(a,b,f,torso)
+   for(const slip of fan.slips){
+    const j=slip.spec.div
+    const chosen=this.selection===j,dimmed=this.selection>=0&&!chosen
+    const lvl=acts?Math.min(1,.25+acts[j]*2.1):this.roleWeight(j,role)
+    this.styleMuscle(slip.mesh.material,coral,'#ff8236',lvl,dimmed)
+   }
   }
   this.dirty=true
-  return a.a?.map((x,j)=>T.MathUtils.lerp(x,b.a[j],f))
+  return acts
  }
  defaultCamera(){
-  this.view(this.atlas?'oblique':this.id==='hug'?'above':this.id==='punch'?'side':'oblique')
+  this.view(this.atlas?'oblique':this.baseId==='hug'?'above':this.baseId==='punch'?'side':'oblique')
  }
  view(key){
   if(!this.model)return
@@ -302,15 +463,20 @@ export class Viewer{
    {oblique:[-sgn,.24,-.72],side:[-sgn,.04,0],front:[0,0,1],back:[0,0,-1],above:[-.02*sgn,1,-.01]}:
    {oblique:[-.84,.29,1],side:[0,.025,1],front:[1,0,0],back:[-1,0,0],above:[-.01,1,.001]}
   const dir=v(...(dirs[key]||dirs.oblique)).normalize()
-  let center=this.plus?v(key==='oblique'?-.128:-.1,key==='oblique'?-.171:-.158,0):this.id==='wall'?v(.135,.06,0):this.id==='hug'?v(.095,-.07,0):this.id==='punch'?v(key==='above'?.16:.115,-.096,.05):this.research?v(-.018,0,.13):v(0,-.014,0)
-  if(this.close)center=this.plus?v(-.078,.077,this.viewKey==='back'?.122:.103):this.id==='wall'?v(.01,-.025,.10):this.atlas?v(-sgn*.097,.02,-.04):v(-.09,-.042,.106)
+  const bid=this.baseId
+  let center=plus?v(key==='oblique'?-.128:-.1,key==='oblique'?-.171:-.158,0):
+   bid==='wall'?v(.135,.06,0):
+   bid==='hug'?v(.095,-.07,0):
+   bid==='punch'?v(key==='above'?.16:.115,-.096,.05):
+   bid==='arnold'?v(.01,.05,.12):
+   bid==='row'?v(.02,-.10,.09):
+   this.research?v(-.018,0,.13):v(0,-.014,0)
+  if(this.close)center=plus?v(-.078,.077,this.viewKey==='back'?.122:.103):bid==='wall'?v(.01,-.025,.10):atlas?v(-sgn*.097,.02,-.04):v(-.075,-.042,.106)
   const cam=this.camera
   cam.up.set(0,1,0)
   if(plus&&key==='back')cam.up.set(0,0,-1)
   if(plus&&key==='front')cam.up.set(0,0,1)
   if(key==='above')cam.up.set(atlas?0:-1,0,atlas?-1:0)
-  // OrbitControls caches this axis. Rebase it for overhead views so horizontal
-  // drags still orbit the model instead of spinning at a pole.
   this.controls._quat.setFromUnitVectors(cam.up,v(0,1,0))
   this.controls._quatInverse.copy(this.controls._quat).invert()
   cam.position.copy(center).addScaledVector(dir,2.8);this.controls.target.copy(center)
@@ -323,9 +489,12 @@ export class Viewer{
   const w=this.host.clientWidth,h=this.host.clientHeight
   if(!w||!h)return
   this.renderer.setSize(w,h,false)
-  const camera=this.camera,side=this.viewKey==='side',above=this.viewKey==='above'
-  let height=this.atlas?.51:this.plus?(this.viewKey==='back'?.50:this.viewKey==='oblique'?.755:.77):this.id==='punch'?(above?.72:.55):this.id==='wall'?.97:this.id==='hug'?(above?.705:.64):1.22
-  let width=this.atlas?.58:this.plus?.73:this.id==='punch'?.8:this.id==='wall'?.69:this.id==='hug'?(side?.85:1.28):1.03
+  const camera=this.camera,side=this.viewKey==='side',above=this.viewKey==='above',bid=this.baseId
+  let height=this.atlas?.52:this.plus?(this.viewKey==='back'?.50:this.viewKey==='oblique'?.755:.77):
+   bid==='punch'?(above?.72:.55):bid==='wall'?.98:bid==='hug'?(above?.705:.64):
+   bid==='arnold'?1.08:bid==='row'?.68:1.22
+  let width=this.atlas?.58:this.plus?.73:bid==='punch'?.8:bid==='wall'?.69:
+   bid==='hug'?(side?.85:1.28):bid==='arnold'?.92:bid==='row'?.84:1.03
   if(this.close){width=.39;height=.39;if(this.plus&&this.viewKey==='back'){height=.265;width=.34}}
   const half=Math.max(height*1.1,width*h/w)*.5
   Object.assign(camera,{left:-half*w/h,right:half*w/h,top:half*.91,bottom:-half*1.09})
@@ -348,7 +517,11 @@ export class Viewer{
    return obj.mesh.localToWorld(obj.point.clone())
   }
   if(!i)return this.rigs[0][2].localToWorld(v(-.06,-.048,-.052))
-  const line=this.paths[0][this.selection>=4?this.selection:4]
+  const sel=this.selection>=4&&this.selection<=6?this.selection:4
+  if(!this.config?.solverPaths&&this.fans[0]){
+   return this.fans[0].group.localToWorld(this.fans[0].sample(sel,15))
+  }
+  const line=this.paths[0][sel]
   return line.localToWorld(line.sample(16))
  }
  mark(){
@@ -363,7 +536,7 @@ export class Viewer{
    const x=(pt.x+1)*w/2,y=(1-pt.y)*h/2
    if(x<0||x>w||y<0||y>h-38){el.hidden=true;continue}
    el.hidden=false
-   const label=i?(this.atlas?'Serratus anterior':this.selection>=4?['Lower serratus','Middle serratus','Upper serratus'][this.selection-4]:'Serratus path'):'Scapula'
+   const label=i?(this.atlas?'Serratus anterior':this.selection>=4&&this.selection<=6?['Lower serratus','Middle serratus','Upper serratus'][this.selection-4]:this.config?.solverPaths?'Serratus paths (3)':'Serratus anterior'):'Scapula'
    if(el.textContent!==label)el.innerHTML='<i></i>'+label
    const ew=el.offsetWidth,eh=el.offsetHeight
    const right=x>w/2
@@ -371,7 +544,6 @@ export class Viewer{
    let ey=T.MathUtils.clamp(y+(i?32:-55),7,h-eh-53)
    if(Math.abs(ex+ew/2-x)<ew/2+24&&Math.abs(ey+eh/2-y)<eh+12)ey=y<h/2?y+30:y-55
    if(previous&&Math.abs(ey-previous[1])<eh+8&&Math.abs(ex-previous[0])<ew+8)ey=previous[1]+eh+8
-   // Reserve the blade path legend and tool rows even after zooming.
    const key=$('traceKey')
    const limit=!key.hidden&&ex<key.offsetLeft+key.offsetWidth+5?key.offsetTop-eh-6:h-eh-51
    ey=T.MathUtils.clamp(ey,4,limit)

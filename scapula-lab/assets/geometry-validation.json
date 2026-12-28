@@ -59,10 +59,70 @@
     "watertight": true,
     "signed_volume": 29060.271482954064
   },
+  "FMA13375": {
+    "sample_count": 3000,
+    "sample_method": "seeded uniform sample of original vertices; one-way distance to simplified triangle surface; not a Hausdorff bound",
+    "sample_max_distance_mm": 0.3707721767017931,
+    "sample_mean_distance_mm": 0.024143436944630666,
+    "sample_p95_distance_mm": 0.06294645206037436,
+    "winding_consistent": true,
+    "watertight": false,
+    "signed_volume": 34987.866323958115
+  },
+  "FMA13381": {
+    "sample_count": 3000,
+    "sample_method": "seeded uniform sample of original vertices; one-way distance to simplified triangle surface; not a Hausdorff bound",
+    "sample_max_distance_mm": 0.23842319948303306,
+    "sample_mean_distance_mm": 0.026172855654105542,
+    "sample_p95_distance_mm": 0.06757685771710865,
+    "winding_consistent": true,
+    "watertight": false,
+    "signed_volume": 19477.39636719145
+  },
+  "FMA13383": {
+    "sample_count": 3000,
+    "sample_method": "seeded uniform sample of original vertices; one-way distance to simplified triangle surface; not a Hausdorff bound",
+    "sample_max_distance_mm": 0.27598406536177916,
+    "sample_mean_distance_mm": 0.0009305858724393584,
+    "sample_p95_distance_mm": 0.004558159391280396,
+    "winding_consistent": true,
+    "watertight": true,
+    "signed_volume": 5457.933469237604
+  },
+  "FMA32540": {
+    "sample_count": 3000,
+    "sample_method": "seeded uniform sample of original vertices; one-way distance to simplified triangle surface; not a Hausdorff bound",
+    "sample_max_distance_mm": 0.44514184492091957,
+    "sample_mean_distance_mm": 0.0008183642628243187,
+    "sample_p95_distance_mm": 0.0015949405625098354,
+    "winding_consistent": true,
+    "watertight": true,
+    "signed_volume": 12319.96472308036
+  },
+  "FMA13403": {
+    "sample_count": 3000,
+    "sample_method": "seeded uniform sample of original vertices; one-way distance to simplified triangle surface; not a Hausdorff bound",
+    "sample_max_distance_mm": 0.197514400596145,
+    "sample_mean_distance_mm": 0.02346339949620103,
+    "sample_p95_distance_mm": 0.06030895412273843,
+    "winding_consistent": true,
+    "watertight": false,
+    "signed_volume": 19901.568098830612
+  },
+  "FMA13405": {
+    "sample_count": 3000,
+    "sample_method": "seeded uniform sample of original vertices; one-way distance to simplified triangle surface; not a Hausdorff bound",
+    "sample_max_distance_mm": 0.13871438376216336,
+    "sample_mean_distance_mm": 0.023886670080498325,
+    "sample_p95_distance_mm": 0.06225617352898053,
+    "winding_consistent": true,
+    "watertight": false,
+    "signed_volume": 59442.068174908905
+  },
   "global": {
-    "meshes": 85,
-    "triangles": 1088500,
-    "max_bounds_change_mm": 0.18361746573841486,
+    "meshes": 97,
+    "triangles": 1315824,
+    "max_bounds_change_mm": 0.350340769721015,
     "all_vertices_finite": true,
     "all_face_indices_valid": true,
     "source_mappings_complete": true

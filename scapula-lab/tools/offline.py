@@ -46,7 +46,7 @@ for name, path in modules.items():
                           "new GLTFLoader().parseAsync(await window.atlasFile.arrayBuffer(),'')")
     scripts.append((name, src))
 
-data = ['geometry', 'plus', 'punch', 'wall', 'hug', 'flx01', 'flx21', 'abd01', 'abd21']
+data = ['geometry', 'plus', 'plus_comp', 'wall', 'wall_comp', 'punch', 'punch_comp', 'hug', 'hug_comp', 'arnold', 'arnold_comp', 'row', 'row_comp', 'flx01', 'flx21', 'abd01', 'abd21']
 parts = ['<script>', '"use strict";']
 parts.append('window.motionData={' + ','.join(js(k) + ':' + (assets/(k+'.json')).read_text() for k in data) + '};')
 parts.append("""function unpack(s){
