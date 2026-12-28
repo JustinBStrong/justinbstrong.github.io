@@ -191,7 +191,7 @@ export class Viewer{
   this.controls.addEventListener('start',()=>{this.presetCenter=null})
   this.bindFocusGesture()
   this.root=new T.Group();this.scene.add(this.root)
-  this.cache=new Map();this.markers=true;this.compare=false;this.close=false;this.side='right';this.selection=-1
+  this.cache=new Map();this.markers=true;this.compare=false;this.close=false;this.side='right';this.selection=-1;this.focusCat=null
   this.labels=[0,1].map((i)=>{
    const el=document.createElement('div');el.className='pin';el.style.setProperty('--color',i?coral:mint)
    $('pins').append(el);return el
@@ -279,7 +279,7 @@ export class Viewer{
   this.frames=frames;this.atlas=atlas
   if(!keepCamera)this.close=false
   this.model=new T.Group();this.root.add(this.model)
-  this.plus=this.baseId==='plus';this.research=!!frames?.[0].a;this.selection=-1
+  this.plus=this.baseId==='plus';this.research=!!frames?.[0].a;this.selection=-1;this.focusCat=null
   this.root.rotation.set(0,0,this.plus?-Math.PI/2:0)
   this.bones=[];this.paths=[];this.fans=[];this.ghosts=[];this.tracks=[];this.items=[];this.rigs=[]
   if(atlas)this.makeAtlas(geo)
@@ -432,21 +432,24 @@ export class Viewer{
    const start=new T.Matrix4().compose(v().fromArray(initial.b[0]),new T.Quaternion().fromArray(initial.b[0],3),v(1,1,1))
    const torso=this.rigs[side][0];torso.updateMatrix();ghost.applyMatrix4(torso.matrix.clone().multiply(start.invert()))
    this.paths[side].forEach((line,j)=>{
-    const chosen=this.selection===j,dimmed=this.selection>=0&&!chosen
-    line.set(a.p[j],b.p[j],f,chosen?1.45:1)
+    const cat=this.muscleCategory(j)
+    const chosen=this.selection===j||(this.focusCat&&cat===this.focusCat)
+    const dimmed=(this.selection>=0&&this.selection!==j)||(this.focusCat&&cat!==this.focusCat)
+    line.set(a.p[j],b.p[j],f,chosen?1.35:1)
     const sa=j>=4&&j<=6,rh=j>=7&&j<=9,pm=j===10
     const base=sa?coral:rh?plum:pm?amber:ice
     const bright=sa?'#ff8236':rh?'#b56ee8':pm?'#f2a22e':'#5cb3f5'
     const lvl=acts?Math.min(1,.25+acts[j]*2.1):this.roleWeight(j,role)
-    this.styleMuscle(line.material,base,bright,lvl,dimmed)
+    this.styleMuscle(line.material,base,bright,chosen?Math.max(.82,lvl):lvl,dimmed)
    })
    const fan=this.fans[side]
    fan.update(a,b,f,torso)
    for(const slip of fan.slips){
     const j=slip.spec.div
-    const chosen=this.selection===j,dimmed=this.selection>=0&&!chosen
+    const chosen=this.selection===j||(this.focusCat==='sa')
+    const dimmed=(this.selection>=0&&this.selection!==j)||(this.focusCat&&this.focusCat!=='sa')
     const lvl=acts?Math.min(1,.25+acts[j]*2.1):this.roleWeight(j,role)
-    this.styleMuscle(slip.mesh.material,coral,'#ff8236',lvl,dimmed)
+    this.styleMuscle(slip.mesh.material,coral,'#ff8236',chosen?Math.max(.82,lvl):lvl,dimmed)
    }
   }
   this.dirty=true
@@ -501,22 +504,31 @@ export class Viewer{
   camera.updateProjectionMatrix();this.dirty=true
  }
  landmark(i){
+  const cat=i?(this.focusCat||'sa'):'blade'
   if(this.atlas){
-   const category=i?'sa':'blade',sign=this.side==='left'?-1:1
-   const obj=this.items.find(x=>x.category===category&&x.mesh.visible&&(this.side!=='both'||x.side==='right'))
+   const sign=this.side==='left'?-1:1
+   const obj=this.items.find(x=>x.category===cat&&x.mesh.visible&&(this.side!=='both'||x.side==='right'))
    if(!obj)return null
    if(!obj.point){
-    const p=obj.mesh.geometry.attributes.position,aim=i?v(-sign*135,-84,1193):v(-sign*110,-18,1294)
-    let min=Infinity
-    const test=v()
-    for(let j=0;j<p.count;j+=6){
-     test.fromBufferAttribute(p,j);const dist=test.distanceToSquared(aim)
-     if(dist<min){min=dist;obj.point=test.clone()}
+    const p=obj.mesh.geometry.attributes.position
+    if(cat==='sa'||cat==='blade'){
+     const aim=cat==='sa'?v(-sign*135,-84,1193):v(-sign*110,-18,1294)
+     let min=Infinity;const test=v()
+     for(let j=0;j<p.count;j+=6){
+      test.fromBufferAttribute(p,j);const dist=test.distanceToSquared(aim)
+      if(dist<min){min=dist;obj.point=test.clone()}
+     }
+    }else{
+     if(!obj.mesh.geometry.boundingBox)obj.mesh.geometry.computeBoundingBox()
+     obj.point=obj.mesh.geometry.boundingBox.getCenter(v())
     }
    }
    return obj.mesh.localToWorld(obj.point.clone())
   }
   if(!i)return this.rigs[0][2].localToWorld(v(-.06,-.048,-.052))
+  if(cat==='traps')return this.paths[0][1].localToWorld(this.paths[0][1].sample(12))
+  if(cat==='rhomb')return this.paths[0][8].localToWorld(this.paths[0][8].sample(12))
+  if(cat==='pmin')return this.paths[0][10].localToWorld(this.paths[0][10].sample(12))
   const sel=this.selection>=4&&this.selection<=6?this.selection:4
   if(!this.config?.solverPaths&&this.fans[0]){
    return this.fans[0].group.localToWorld(this.fans[0].sample(sel,15))
@@ -528,15 +540,19 @@ export class Viewer{
   const w=this.host.clientWidth,h=this.host.clientHeight
   const newLines=[]
   let previous
+  const catNames={sa:'Serratus anterior',traps:'Trapezius',rhomb:'Rhomboids & levator',pmin:'Pectoralis minor',spost:'Posterior serratus',near:'Nearby movers'}
+  const catColors={sa:'#b93821',traps:'#2464a6',rhomb:'#6e459a',pmin:'#b86e14',spost:'#546750',near:'#9b6560'}
   for(let i=0;i<2;i++){
-   const el=this.labels[i],category=i?'sa':'blade'
+   const el=this.labels[i],category=i?(this.focusCat||'sa'):'blade'
    const pt=this.markers&&this.config?.[category]&&this.landmark(i)
    if(!pt){el.hidden=true;continue}
    pt.project(this.camera)
    const x=(pt.x+1)*w/2,y=(1-pt.y)*h/2
    if(x<0||x>w||y<0||y>h-38){el.hidden=true;continue}
    el.hidden=false
-   const label=i?(this.atlas?'Serratus anterior':this.selection>=4&&this.selection<=6?['Lower serratus','Middle serratus','Upper serratus'][this.selection-4]:this.config?.solverPaths?'Serratus paths (3)':'Serratus anterior'):'Scapula'
+   const label=i?(this.atlas?(catNames[category]||'Serratus anterior'):this.focusCat&&this.focusCat!=='sa'?(catNames[this.focusCat]):this.selection>=4&&this.selection<=6?['Lower serratus','Middle serratus','Upper serratus'][this.selection-4]:this.config?.solverPaths?'Serratus paths (3)':'Serratus anterior'):'Scapula'
+   const col=i?(catColors[category]||'#b93821'):'#006d60'
+   el.style.setProperty('--color',col)
    if(el.textContent!==label)el.innerHTML='<i></i>'+label
    const ew=el.offsetWidth,eh=el.offsetHeight
    const right=x>w/2
@@ -552,7 +568,7 @@ export class Viewer{
    if(ey<4){el.hidden=true;continue}
    previous=[ex,ey]
    el.style.left=ex+'px';el.style.top=ey+'px'
-   const tx=T.MathUtils.clamp(x,ex+4,ex+ew-4),ty=ey+eh/2,col=i?'#b93821':'#006d60'
+   const tx=T.MathUtils.clamp(x,ex+4,ex+ew-4),ty=ey+eh/2
    newLines.push('<path d="M'+x+' '+y+' L'+tx+' '+ty+'" stroke="'+col+'" opacity=".85"/><circle cx="'+x+'" cy="'+y+'" r="3.4" fill="'+col+'" stroke="#ffffff"/>')
   }
   $('leaders').innerHTML=newLines.join('')

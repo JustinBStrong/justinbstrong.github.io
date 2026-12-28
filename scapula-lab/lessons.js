@@ -1,14 +1,73 @@
-// Exercise lessons, phase cues, compensation contrasts, and cited evidence.
+// Exercise lessons, phase cues, muscle sensation guides, compensation contrasts, and cited evidence.
 // Qualitative phase shading (roles) illustrates mechanical contribution (not measured %MVIC EMG),
 // except Push-up plus which additionally displays Gioftsos et al. (2016) group surface EMG means.
+
+export const muscleGuide=[
+ {
+  id:'sa',layer:'sa',name:'Serratus anterior',color:'#e14d30',
+  badge:'#1 Primary target',tone:'primary',
+  what:'Broad 8–9 rib fan sheet wrapping from the side of your rib cage underneath the shoulder blade to its inner edge. Keeps the blade flush on the ribs, glides it forward (protraction), and drives overhead upward rotation and posterior tilt.',
+  feel:'Side of the rib cage just below and slightly in front of your armpit (ribs 5–8), plus the lower corner of the shoulder blade wrapping smoothly outward and staying hugged to the ribs — not pinching toward the spine or hiking into the neck.',
+  extra:'Three functional parts: Superior (ribs 1–2: rotation pivot) · Middle (ribs 2–4: protraction) · Inferior (ribs 5–8/9: largest driver of overhead upward rotation & posterior tilt).',
+  atlasView:'oblique',
+  atlasLayers:{sa:true,blade:true,ribs:true,arm:true,traps:false,rhomb:false,pmin:false,spost:false,near:false,opacity:.88}
+ },
+ {
+  id:'traps',layer:'traps',name:'Trapezius (Lower, Mid & Upper)',color:'#2a72bd',
+  badge:'Key partner · Lower & Mid',tone:'partner',
+  what:'Three distinct regions. Lower and middle trapezius partner with serratus anterior to upwardly rotate, tilt back, and cleanly retract the blade. Upper trapezius assists elevation, but easily takes over as a shrug when serratus or lower trap lag.',
+  feel:'Lower trap: mid-back diagonally between the lower inner blade edge and mid-spine (subtle anchor during overhead reach). Mid trap: straight between the blades on rows. Upper trap (watch out): top of the shoulder into the neck — if this tightens hard early, you are shrugging instead of rotating.',
+  atlasView:'back',
+  atlasLayers:{sa:true,blade:true,ribs:true,traps:true,arm:false,rhomb:false,pmin:false,spost:false,near:false,opacity:.85}
+ },
+ {
+  id:'pmin',layer:'pmin',name:'Pectoralis minor',color:'#c97b1e',
+  badge:'Watch for tightness',tone:'watch',
+  what:'Deep anterior chest strap running from ribs 3–5 up to the coracoid process on the front of the scapula. When tight or overactive, it pulls the front of the scapula forward and down — tipping the blade into anterior tilt and lifting the lower corner off the ribs.',
+  feel:'Deep in the front of your upper chest just beneath the outer collarbone/front shoulder. Notice if the front of the shoulder rolls forward or feels tight on wall slides, rows, or push-up plus — aim for open space across the front of the chest.',
+  atlasView:'front',
+  atlasLayers:{sa:true,blade:true,ribs:true,pmin:true,arm:false,traps:false,rhomb:false,spost:false,near:false,opacity:.85}
+ },
+ {
+  id:'rhomb',layer:'rhomb',name:'Rhomboids & levator scapulae',color:'#7c52a8',
+  badge:'Antagonists / balance',tone:'balance',
+  what:'Attach along the inner border and upper corner of the scapula back to the spine and neck. Both retract and downwardly rotate the blade, directly opposing serratus anterior’s protraction and upward rotation.',
+  feel:'Rhomboids: between the inner blade edge and upper-mid spine — should engage smoothly on row pulls and let go when reaching forward. Levator scapulae: upper inner blade corner up into the neck — watch for chronic upper-corner tightness fighting overhead upward rotation.',
+  atlasView:'back',
+  atlasLayers:{sa:true,blade:true,ribs:true,rhomb:true,arm:false,traps:false,pmin:false,spost:false,near:false,opacity:.85}
+ },
+ {
+  id:'spost',layer:'spost',name:'Serratus posterior (Sup. & Inf.)',color:'#6c7f67',
+  badge:'Not a scapula muscle',tone:'ignore',
+  what:'Two thin back muscles (C7–T3 → ribs 2–5 and T11–L2 → ribs 9–12) that share the Latin word “serratus” (saw-toothed) solely because of their serrated rib attachments — they never attach to or move the scapula.',
+  feel:'You do NOT need to target or try to feel these for scapular dyskinesis. They act on the ribs/spine (rib & proprioceptive role). Only serratus anterior stabilizes and moves the shoulder blade.',
+  atlasView:'back',
+  atlasLayers:{sa:true,blade:true,ribs:true,spost:true,arm:false,traps:false,rhomb:false,pmin:false,near:false,opacity:.80}
+ },
+ {
+  id:'near',layer:'near',name:'Nearby arm movers (Lats, Pec major, Deltoid)',color:'#bc8580',
+  badge:'Context / arm movers',tone:'context',
+  what:'Larger superficial muscles that primarily move the upper-arm bone (humerus) rather than directly steering the scapula on the ribs — though tight lats or pec major can restrict overhead reach.',
+  feel:'On overhead drills (wall slide, Arnold press), watch for tight lats (outer back below the armpit) pulling your rib cage into a flare or low-back arch instead of letting the scapula finish rotating upward.',
+  atlasView:'oblique',
+  atlasLayers:{sa:true,blade:true,ribs:true,near:true,arm:true,traps:false,rhomb:false,pmin:false,spost:false,opacity:.82}
+ }
+]
+
 export const exercises={
  plus:{
   name:'Push-up plus',sub:'On handles · Sessions 3 & 7',short:'Sessions 3 & 7',duration:8,
   workoutAnchor:'push-up-plus',
-  prompts:['Press through the handles to straighten your arms.','Hold the elbows still. Check the gap between the shoulder blades.','Keep elbows straight. Push the handles away so the blades wrap around the ribs.','Keep elbows straight as the blades glide back under control.'],
+  prompts:['Press through handles to straighten your arms.','Hold elbows straight. Notice the space between blades.','Push handles away so both blades wrap around the ribs.','Keep elbows straight as blades glide back under control.'],
   compTitle:'Shrug & medial-border winging',
   compNote:'Illustrative contrast (not a diagnosis): instead of protracting smoothly with slight upward rotation and posterior tilt, the shoulders hike toward the ears while the lower corners tip forward and lift off the ribs.',
   compLayers:{sa:true,traps:true,pmin:true,rhomb:false},
+  muscles:[
+   {layer:'sa',name:'Serratus anterior',badge:'Primary target',tone:'primary',feel:'Feel along the side of your ribs below the armpit (ribs 5–8) wrapping both blades forward and flush as your chest rises.'},
+   {layer:'traps',name:'Upper trapezius',badge:'Avoid shrug',tone:'watch',feel:'Top of shoulder toward the neck — keep it quiet during the plus so you widen the upper back rather than hiking up.'},
+   {layer:'pmin',name:'Pectoralis minor',badge:'Watch anterior tip',tone:'watch',feel:'Deep front upper chest — avoid rolling the fronts of your shoulders down toward the floor, which tips the lower blade tips off the ribs.'},
+   {layer:'rhomb',name:'Rhomboids',badge:'Let glide apart',tone:'balance',feel:'Between spine and inner blade edges — allow them to lengthen smoothly during the plus instead of holding a pinch.'}
+  ],
   svg:'<circle cx="33" cy="10" r="3.6"/><path d="m4 29 6-9 16-6 1 15m-5 0h10M3 33h33M14 19l-4 10"/>',
   phases:[
    ['Press',0,.14,'Push through the handles','Start near the lower-mid press. Keep your head aligned with your trunk as the elbows straighten. Serratus anterior is already active here while guiding the blades out of mild retraction.','Stopping the rep as soon as your elbows lock out, which skips the extra scapular reach.',{sa:.58}],
@@ -26,10 +85,16 @@ export const exercises={
  wall:{
   name:'Wall slide',sub:'With lift-off · Sessions 2 & 5',short:'Sessions 2 & 5',duration:9,
   workoutAnchor:'wall-slide',
-  prompts:['Face the wall with forearms shoulder-width and light pressure.','Slide up. Follow the lower blade tips sweeping outward as the sockets turn up.','Keep ribs steady. Tip the upper blades back as the forearms clear the wall.','Touch the wall again first, then slide down with control.'],
+  prompts:['Face the wall with forearms shoulder-width and light pressure.','Slide up as lower blade tips sweep outward around the ribs.','Keep ribs steady. Tip upper blades back to clear the wall.','Touch the wall first, then slide down with smooth control.'],
   compTitle:'Upper-trap shrug & stalled tilt',
   compNote:'Illustrative contrast (not a diagnosis): shrugging upward and letting elbows flare stalls upward rotation and keeps the blades anteriorly tilted instead of tipping backward on lift-off.',
   compLayers:{sa:true,traps:true,pmin:true,rhomb:false},
+  muscles:[
+   {layer:'sa',name:'Serratus anterior (lower)',badge:'Primary target',tone:'primary',feel:'Side of ribs under the armpit — feel the lower tips of the blades sweeping outward and forward around the ribs as you slide up.'},
+   {layer:'traps',name:'Lower trapezius',badge:'Key partner',tone:'partner',feel:'Mid-back below and inside the shoulder blades — engages strongly during Lift off to tip the top of the blades backward without rib flare.'},
+   {layer:'pmin',name:'Pectoralis minor',badge:'Watch tightness',tone:'watch',feel:'Front upper chest — tightness here resists posterior tilt on Lift off and tempts you to arch your low back instead.'},
+   {layer:'rhomb',name:'Levator & rhomboids',badge:'Avoid neck hike',tone:'balance',feel:'Upper inner corner into neck — stay relaxed so downward rotators don’t fight upward rotation overhead.'}
+  ],
   svg:'<circle cx="14" cy="12" r="4"/><path d="M14 19v15m-4 1h9M14 21l13-8 2-9m6-2v35M14 21l14-1v-8"/>',
   phases:[
    ['Set up',0,.04,'Press lightly into the wall','Face the wall with forearms supported and ribs stacked over your pelvis. Use light pressure into the wall so serratus engages without shrugging.','Starting with the blades squeezed tightly back, which blocks smooth upward glide.',{sa:.48,lTrap:.4}],
@@ -47,10 +112,15 @@ export const exercises={
  punch:{
   name:'Cable punch',sub:'Final reach · Sessions 3 & 5',short:'Sessions 3 & 5',duration:6,
   workoutAnchor:'cable-punch',
-  prompts:['Reach forward at shoulder height with your torso quiet and square.','Keep the elbow straight. Let serratus carry the blade around the ribs for the final reach.','Glide the blade back smoothly without pinching it toward the spine.'],
+  prompts:['Reach forward at shoulder height with torso quiet and square.','Keep elbow straight. Glide the blade around ribs for the reach.','Glide the blade back smoothly without pinching to the spine.'],
   compTitle:'Shoulder hike & anterior tip',
   compNote:'Illustrative contrast (not a diagnosis): hiking the shoulder up and tipping the blade anteriorly short-circuits smooth rib-hugging protraction and lets the lower corner wing backward.',
   compLayers:{sa:true,traps:true,pmin:true,rhomb:false},
+  muscles:[
+   {layer:'sa',name:'Serratus anterior (mid/lower)',badge:'Primary target',tone:'primary',feel:'Side of ribs under the armpit — feel the shoulder blade glide smoothly around your torso to carry the straight arm forward an extra inch or two.'},
+   {layer:'traps',name:'Upper trapezius',badge:'Stay quiet',tone:'watch',feel:'Top of shoulder/neck — avoid shrugging to fake forward reach.'},
+   {layer:'pmin',name:'Pectoralis minor',badge:'Avoid anterior roll',tone:'watch',feel:'Front of upper chest — reach from the ribs under the blade rather than rolling the front of the shoulder downward.'}
+  ],
   svg:'<circle cx="10" cy="8" r="4"/><path d="M10 15v18m-5 2h10M10 17h22m-3-3h7v6h-7zM5 15v10"/>',
   phases:[
    ['Set up',0,.06,'Start with a long arm','Stand square with your arm forward near shoulder height and elbow already straight. Begin from a neutral, broad blade position.','Pinching the blade hard toward the spine before every rep.',{sa:.45}],
@@ -67,10 +137,16 @@ export const exercises={
  hug:{
   name:'Dynamic hug',sub:'Press-around · Session 7',short:'Session 7',duration:7,
   workoutAnchor:'dynamic-hug',
-  prompts:['Start open below shoulder height with elbows softly bent and torso still.','Sweep both arms in a wide arc as if hugging a large barrel.','Finish by wrapping the blades around the sides of the ribs without rounding your back.','Reopen smoothly while letting the blades glide back along the ribs.'],
+  prompts:['Start open below shoulder height with elbows softly bent.','Sweep both arms in a wide arc as if hugging a barrel.','Finish by wrapping both blades smoothly around the ribs.','Reopen smoothly as blades glide back along the ribs.'],
   compTitle:'Bunched shoulders & winging',
   compNote:'Illustrative contrast (not a diagnosis): shrugging upward and rolling the shoulders anteriorly during the hug lifts the inferior angles off the ribs instead of wrapping them smoothly around the chest.',
   compLayers:{sa:true,traps:true,pmin:true,rhomb:false},
+  muscles:[
+   {layer:'sa',name:'Serratus anterior',badge:'Primary target',tone:'primary',feel:'Side of ribs below the armpits — most noticeable in the final third of the arc as both blades wrap forward around the chest wall.'},
+   {layer:'traps',name:'Upper trapezius',badge:'Stay quiet',tone:'watch',feel:'Top of shoulders — keep shoulders away from your ears as your hands come together.'},
+   {layer:'pmin',name:'Pectoralis minor',badge:'Watch forward slump',tone:'watch',feel:'Front upper chest — don’t cave the chest inward; let the blades slide laterally around a tall rib cage.'},
+   {layer:'rhomb',name:'Rhomboids',badge:'Controlled return',tone:'balance',feel:'Between the blades — gently release during the hug, then guide the blades smoothly back on reopen.'}
+  ],
   svg:'<circle cx="20" cy="8" r="4"/><path d="M20 14v21M12 35h16M19 16C1 13 0 25 15 25m6-9c18-3 19 9 4 9M15 23v4m10-4v4"/>',
   phases:[
    ['Open',0,.065,'Open across the chest','Begin below shoulder height with a soft elbow bend. Let the blades start in light, comfortable retraction rather than locked back.','Clamping the blades rigidly together before starting the arc.',{sa:.38,rhomb:.62}],
@@ -88,10 +164,16 @@ export const exercises={
  arnold:{
   name:'Arnold press',sub:'Overhead · Session 5',short:'Session 5',duration:8.5,
   workoutAnchor:'arnold-press',
-  prompts:['Start in front rack with the shoulder blade broad and flush against the ribs.','Rotate open into the scapular plane as the blade begins turning the socket upward.','Press overhead: upward rotation, posterior tilt, and true scapular external rotation.','Lower with control, letting the blade follow the arm smoothly back down.'],
+  prompts:['Start in front rack with the blade broad and flush on ribs.','Rotate open to scapular plane as the socket turns upward.','Press overhead: upward rotation, posterior tilt & true ER.','Lower with control as the blade follows smoothly down.'],
   compTitle:'Shrug & under-rotated overhead',
   compNote:'Illustrative contrast (not a diagnosis): shrugging upward with stalled upward rotation and flat tilt leaves the shoulder socket facing forward/downward and the lower blade angle lagging off the ribs.',
   compLayers:{sa:true,traps:true,pmin:true,rhomb:false},
+  muscles:[
+   {layer:'sa',name:'Serratus anterior (lower)',badge:'Primary partner',tone:'primary',feel:'Side of ribs under the armpit — drives the lower tip of the blade around and upward so the socket points up overhead without pinching.'},
+   {layer:'traps',name:'Lower & upper trapezius',badge:'Key partner',tone:'partner',feel:'Lower trap (mid-back) anchors posterior tilt & external rotation near lockout; upper trap assists smoothly rather than hiking early.'},
+   {layer:'pmin',name:'Pectoralis minor',badge:'Watch overhead limit',tone:'watch',feel:'Front upper chest — tightness blocks posterior tilt at lockout and can push you to flare your ribs.'},
+   {layer:'rhomb',name:'Rhomboids & levator',badge:'Eccentric return',tone:'balance',feel:'Inner blade to spine/neck — let them lengthen freely on the press; don’t pin the blade down and back.'}
+  ],
   svg:'<circle cx="15" cy="9" r="3.8"/><path d="M15 15v19m-5 1h10M15 18l11-2 1-11M15 18l-8 4-1-8"/>',
   phases:[
    ['Front rack',0,.05,'Start broad and flush','Hold the elbow bent in front of the shoulder. Keep the blade resting broadly on the rib cage rather than pinched back or shrugged up.','Pinning the shoulder blade down and back at the bottom, which fights upward rotation as you press.',{sa:.5,lTrap:.4}],
@@ -109,11 +191,17 @@ export const exercises={
  row:{
   name:'Cable row',sub:'Glide & retract · Sessions 2 & 4',short:'Sessions 2 & 4',duration:7.5,
   workoutAnchor:'rows',
-  prompts:['Start long with the blade freely protracted around the ribs — not pinned back.','Draw the elbow back as rhomboids and mid-trapezius glide the blade toward the spine.','Pause in controlled retraction with the shoulders level and chest quiet.','Return forward smoothly so serratus carries the blade back around the ribs.'],
+  prompts:['Start long with blade freely protracted around the ribs.','Draw elbow back as rhomboids & mid-trap glide blade in.','Hold level retraction with quiet ribs and open front shoulder.','Return forward so serratus wraps the blade around the ribs.'],
   compTitle:'Anterior dump & upper-trap shrug',
   compNote:'Illustrative contrast (not a diagnosis): shrugging upward and tipping the blade anteriorly while pulling stops clean medial glide and lifts the lower blade corner backward.',
   compLayers:{sa:true,traps:true,rhomb:true,pmin:true},
   defaultLayers:{sa:true,traps:true,rhomb:true,pmin:false},
+  muscles:[
+   {layer:'rhomb',name:'Rhomboids (major & minor)',badge:'Primary retractor',tone:'balance',feel:'Between the inner blade border and spine — feel a smooth horizontal glide inward on Pull rather than a hard upward crunch.'},
+   {layer:'traps',name:'Middle trapezius',badge:'Key partner',tone:'partner',feel:'Mid-upper back across the blades — pairs with rhomboids to retract level without shrugging into upper trap.'},
+   {layer:'sa',name:'Serratus anterior',badge:'Eccentric & return',tone:'primary',feel:'Side of ribs under the armpit — stays active while lengthening on the pull to prevent winging, then wraps the blade smoothly forward on Return.'},
+   {layer:'pmin',name:'Pectoralis minor',badge:'Avoid anterior dump',tone:'watch',feel:'Front upper chest — stop the pull before the front of your shoulder tips forward toward the cable.'}
+  ],
   svg:'<circle cx="11" cy="9" r="3.8"/><path d="M11 15v19m-5 1h10M11 19l12 3 9-3M34 15v8"/>',
   phases:[
    ['Reach',0,.06,'Begin in free protraction','Let the arm reach forward at mid-rib height so serratus holds the blade broad and flush around the thorax before pulling.','Keeping the shoulder blade permanently locked back before you even begin the pull.',{sa:.88,rhomb:.3,mTrap:.3}],
@@ -125,7 +213,7 @@ export const exercises={
   keys:[[0,0],[.1,0],[.52,1],[.62,1],[.96,0],[1,0]],
   demo:'single-arm-low-row-in-stand',variant:'Physitrack · Single-arm standing row. The 3D view omits cable load to isolate the protraction-to-retraction glide.',
   fact:'Healthy rowing pairs concentric retraction (rhomboids & middle trapezius) with controlled eccentric lengthening of serratus anterior, followed by full protraction on the return.',
-  extra:'Turn on Rhomboids & levator and Trapezius in Anatomy layers to watch the agonist/antagonist interplay around the medial border. Shading is qualitative role emphasis.',
+  extra:'Tap any muscle below to highlight it in 3D and watch the agonist/antagonist interplay around the medial border. Shading is qualitative role emphasis.',
   source:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6849091/',sourceName:'Neumann & Camargo (2019) kinesiology'
  }
 }

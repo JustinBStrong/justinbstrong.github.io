@@ -84,7 +84,7 @@ canvas:active{cursor:grabbing}
 .sceneOptions button[aria-pressed=true],.views button[aria-pressed=true]{background:#d9f4eb;color:#006354;border-color:#74b7a9}
 .views{display:flex;align-items:center;flex-direction:column;gap:9px;padding:9px 8px 14px}
 #angles{display:flex;gap:2px;background:#dce9ed;border-radius:10px;padding:3px}
-#angles button{border:0;padding:6px 12px;background:transparent}
+#angles button{border:0;padding:6px 12px;background:transparent;font-weight:580}
 #angles button[aria-pressed=true]{color:#005e54;background:#ffffff}
 #hint{font-size:12px}
 #player,#atlasActions{border-top:1px solid #cbdbdf;padding:18px 24px 22px;background:#ffffffef}
@@ -97,8 +97,8 @@ canvas:active{cursor:grabbing}
 #loop{padding:8px}
 #speed{appearance:none;font-size:14px;padding:8px 24px 8px 11px;background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m1 1 4 4 4-4' stroke='%23355565' fill='none'/%3E%3C/svg%3E");background-position:right 8px center;background-repeat:no-repeat}
 #steps,#atlasActions{display:flex;gap:6px;justify-content:center}
-#steps{margin-top:12px}
-#steps button{flex:1;font-size:13px;padding:8px 5px;line-height:1.25}
+#steps{margin-top:12px;align-items:stretch}
+#steps button{flex:1;min-width:0;font-size:13px;font-weight:580;padding:8px 5px;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;min-height:36px}
 #steps button:not([aria-pressed=true]){background:transparent;color:#3d5764}
 #steps button:hover{border-color:#6aaba2}
 #middle.expanded{position:fixed;inset:0;z-index:9;height:100dvh;min-height:0}
@@ -298,7 +298,8 @@ main{display:block}
  #kicker{font-size:10px}
  .lesson #subtitle{min-height:4.14em}
 }
-.phaseRow{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.phaseRow{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-height:21px}
+#phaseName{font-size:14px;font-weight:550;color:#173d47;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .phaseHint{color:var(--mut);font-size:12px}
 @media(max-width:1140px){.phaseHint{display:none}
 }
@@ -370,10 +371,11 @@ canvas {filter:drop-shadow(0 1px 1.25px #2642564a)}
 .pin,#traceKey {box-shadow:0 1px 4px #233c4910}
 .pin i,.layer i {box-shadow:inset 0 0 0 1px #132d3612}
 .pin {border-color:#cbdbe0}
-#angles button[aria-pressed=true] {box-shadow:0 1px 4px #234c561c;font-weight:650}
+#angles button[aria-pressed=true] {box-shadow:0 1px 4px #234c561c}
 #angles button:not([aria-pressed=true]):hover {background:#ffffff99}
 #traceKey {font-weight:550}
-#steps button[aria-pressed=true] {font-weight:660}
+/* Keep active phase buttons strictly color-only (no font-weight change) to prevent line-wrap layout shift on mobile. */
+#steps button[aria-pressed=true] {box-shadow:inset 0 0 0 1px #7abeb1}
 #atlasLink,#reveal {border-color:#a9ccc6;background:#f4fbf9;color:#006658}
 #atlasLink:hover,#reveal:hover {background:#e6f5f1}
 #about {box-shadow:0 15px 85px #1b404528}
@@ -510,6 +512,37 @@ input[type=range]::-moz-range-thumb {background:var(--green);border:2px solid wh
  .sceneHead h1 {grid-column:1/-1;grid-row:2}
  .sceneActions {grid-column:1/-1;grid-row:3;flex-wrap:wrap;justify-content:flex-start;margin-top:4px}
  #subtitle {grid-row:4}
+ .lesson #subtitle {min-height:2.8em}
+ #steps button {min-height:42px;padding:6px 4px;font-size:12px}
  .variantBar button {height:28px;padding:0 9px;font-size:12px}
 }
+
+/* Interactive Muscle Priority & Sensation Guides */
+#muscleNotes {margin:16px 0;padding-top:14px;border-top:1px solid var(--line)}
+#muscleNotes h3 {margin:0 0 6px}
+.muscleRow,.atlasCard {
+ display:block;width:100%;text-align:left;padding:10px 11px;margin:7px 0;
+ border:1px solid var(--line);border-radius:10px;background:#fafdfd;
+ transition:background .15s,border-color .15s;font-weight:450;line-height:1.42
+}
+.muscleRow:hover,.atlasCard:hover {background:#f0f8f7;border-color:#8cbdb5}
+.muscleRow[aria-pressed=true],.atlasCard[aria-pressed=true] {background:#e7f6f2;border-color:var(--green);color:var(--t)}
+.mHead {display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px}
+.mHead i {width:9px;height:9px;border-radius:50%;background:var(--color);flex-shrink:0}
+.mHead strong {font-size:14px;font-weight:620;color:var(--t)}
+.badge {
+ margin-left:auto;font-size:11px;font-weight:620;padding:2px 7px;border-radius:99px;
+ letter-spacing:.01em;white-space:nowrap
+}
+.badge.primary {background:#fde6df;color:#a52f16}
+.badge.partner {background:#e1effb;color:#1d548c}
+.badge.watch {background:#fef0dc;color:#99550c}
+.badge.balance {background:#efe6f8;color:#5c3487}
+.badge.ignore {background:#ebefea;color:#4a5c46}
+.badge.context {background:#f4eae9;color:#734c49}
+.mWhat,.mFeel,.mExtra {display:block;font-size:13px;color:#36515f}
+.mWhat {margin-bottom:5px}
+.mFeel strong {color:var(--t);font-weight:600}
+.mExtra {margin-top:5px;font-size:12px;color:var(--mut)}
+#atlasGuide {margin-top:12px}
 

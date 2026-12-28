@@ -1,5 +1,5 @@
 import {Viewer} from './viewer.js'
-import {exercises,studies,position} from './lessons.js'
+import {exercises,studies,muscleGuide,position} from './lessons.js'
 const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)]
 const pressed=(el,on)=>el.setAttribute('aria-pressed',String(on))
 const names=[
@@ -23,7 +23,7 @@ const layerNames={
  ribs:['Ribs & spine','#ae9e83'],
  near:['Nearby muscles','#bd8a86']
 }
-let mode='practice',ex='plus',variant='good',trial='flx',load='01',side='right',running=false,loop=true,t=0,step=-1,token=0,view,active=exercises.plus,phases,last=0,duration,draw=true,ready=false,selected=-1
+let mode='practice',ex='plus',variant='good',trial='flx',load='01',side='right',running=false,loop=true,t=0,step=-1,token=0,view,active=exercises.plus,phases,last=0,duration,draw=true,ready=false,selected=-1,focusedMuscle=null,atlasCard='sa'
 let config={sa:true,blade:true,traps:false,rhomb:false,pmin:false,spost:false,arm:true,ribs:true,near:false,solverPaths:false,opacity:1}
 function rangeFill(e){e.style.setProperty('--val',100*(e.value-e.min)/(e.max-e.min)+'%')}
 function setPlay(on){
@@ -94,7 +94,30 @@ function guide(){
   $('compTitle').textContent=active.compTitle
   $('compText').textContent=active.compNote
  }
+ $('muscleNotes').innerHTML='<h3>Muscles &amp; where to feel it</h3><p class="note" style="margin-bottom:9px">Tap any muscle to show and highlight it in 3D. Sensation cues are general patterns, not personal EMG measurements.</p>'+
+  active.muscles.map(m=>'<button class="muscleRow" data-focus="'+m.layer+'" aria-pressed="'+(focusedMuscle===m.layer)+'"><span class="mHead"><i style="--color:'+layerNames[m.layer][1]+'"></i><strong>'+m.name+'</strong><span class="badge '+m.tone+'">'+m.badge+'</span></span><span class="mFeel">'+m.feel+'</span></button>').join('')
  $('evidence').innerHTML='<h3>How serratus engages</h3><p>'+active.fact+'</p>'+(ex==='plus'?matrix():'')+'<div class="note" style="margin-top:9px">'+active.extra+'</div><a href="'+active.source+'" target="_blank" rel="noopener">'+active.sourceName+'</a>'
+}
+function renderAtlasGuide(){
+ $('atlasGuide').innerHTML=muscleGuide.map(m=>'<button class="atlasCard" data-atlas-card="'+m.id+'" aria-pressed="'+(atlasCard===m.id)+'"><span class="mHead"><i style="--color:'+m.color+'"></i><strong>'+m.name+'</strong><span class="badge '+m.tone+'">'+m.badge+'</span></span><span class="mWhat">'+m.what+'</span><span class="mFeel"><strong>Where to feel / watch:</strong> '+m.feel+'</span>'+(m.extra?'<span class="mExtra">'+m.extra+'</span>':'')+'</button>').join('')
+}
+function focusExerciseMuscle(layer){
+ focusedMuscle=focusedMuscle===layer?null:layer
+ view.focusCat=focusedMuscle
+ if(focusedMuscle)config[focusedMuscle]=true
+ showLayerControls()
+ all('.muscleRow').forEach(b=>pressed(b,b.dataset.focus===focusedMuscle))
+ draw=true
+}
+function focusAtlasCard(id){
+ const item=muscleGuide.find(m=>m.id===id)
+ if(!item)return
+ atlasCard=id
+ Object.assign(config,item.atlasLayers)
+ view.focusCat=item.layer
+ showLayerControls()
+ view.close=false;view.view(item.atlasView);options()
+ all('.atlasCard').forEach(b=>pressed(b,b.dataset.atlasCard===id))
 }
 function muscleColor(j){return j>=4&&j<=6?'#b83a22':j<=3?'#2464a6':j<=9?'#6e459a':'#b86e14'}
 function profile(){
@@ -162,7 +185,8 @@ function views(){
 async function start(preservePose=false){
  const seq=++token,atlas=mode==='atlas',lab=mode==='research'
  const prevT=preservePose?t:0,prevRunning=preservePose?running:false
- setPlay(false);ready=false;step=-1;t=prevT;selected=-1
+ setPlay(false);ready=false;step=-1;t=prevT;selected=-1;focusedMuscle=null
+ if(atlas)atlasCard='sa'
  $('loading').hidden=false;$('loading').textContent=atlas?'Loading 97-structure anatomy atlas…':'Preparing movement…'
  for(const attr of ['mode','load','side','key'])all('[data-'+attr+']').forEach(e=>pressed(e,e.dataset[attr]===({mode,load,side,key:lab?trial:ex})[attr]))
  for(const [k,id] of [['practice','guide'],['research','research'],['atlas','atlas']]){
@@ -177,6 +201,7 @@ async function start(preservePose=false){
  $('subtitle').textContent=atlas?'Trace the full 8–9 rib sawtooth sheet wrapping beneath the shoulder blade.':lab?'Right shoulder · Belli et al. (2023) RMR-with-GH activation estimates':active.prompts[0]
  $('method').textContent=atlas?'Static adult anatomy (97 BodyParts3D meshes). Toggle posterior serratus, pec minor, or rhomboids/levator to compare.':lab?'8-slip fan spans OpenSim’s 3 serratus wrapping paths. Activations come from Belli et al. (2023) RMR with glenohumeral stability.':'8-slip fan spans OpenSim’s 3 rib-wrapped serratus paths. Use Anatomy for the full static human scan, and the linked video for whole-body form.'
  if(!atlas&&!lab)guide()
+ if(atlas)renderAtlasGuide()
  const assetId=atlas?'anatomy':lab?trial+load:(ex+(variant==='comp'?'_comp':''))
  try{
   view.side=side;view.compare=!atlas
@@ -267,15 +292,9 @@ function init(){
   Object.assign(config,{sa:true,arm:false,blade:false,ribs:true,traps:false,rhomb:false,pmin:false,spost:false,near:false,opacity:.55})
   showLayerControls();view.close=true;view.view('oblique');options()
  }
- $('isolate').onclick=()=>{Object.assign(config,{sa:true,arm:false,blade:false,ribs:false,traps:false,rhomb:false,pmin:false,spost:false,near:false});showLayerControls();view.close=true;view.defaultCamera();options()}
- $('showSpost').onclick=()=>{
-  Object.assign(config,{sa:true,blade:true,ribs:true,spost:true,traps:false,rhomb:false,pmin:false,near:false,arm:false,opacity:.78})
-  showLayerControls();view.close=false;view.view('back');options()
- }
- $('showStab').onclick=()=>{
-  Object.assign(config,{sa:true,blade:true,ribs:true,rhomb:true,pmin:true,traps:false,spost:false,near:false,arm:false,opacity:.78})
-  showLayerControls();view.close=false;view.view('oblique');options()
- }
+ $('isolate').onclick=()=>{Object.assign(config,{sa:true,arm:false,blade:false,ribs:false,traps:false,rhomb:false,pmin:false,spost:false,near:false});view.focusCat='sa';atlasCard='sa';showLayerControls();view.close=true;view.defaultCamera();options();all('.atlasCard').forEach(b=>pressed(b,b.dataset.atlasCard==='sa'))}
+ $('muscleNotes').onclick=e=>{const b=e.target.closest('[data-focus]');if(b)focusExerciseMuscle(b.dataset.focus)}
+ $('atlasGuide').onclick=e=>{const b=e.target.closest('[data-atlas-card]');if(b)focusAtlasCard(b.dataset.atlasCard)}
  $('atlasLink').onclick=()=>{mode='atlas';start();$('middle').scrollIntoView({block:'nearest'})}
  $('backTo').onclick=()=>{mode='practice';start()}
  $('play').onclick=play
