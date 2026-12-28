@@ -10,7 +10,7 @@
 <header>
  <div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7Q12 1 29 7l6 5-9 6-7 16q-3 5-6-2Z"/><path d="M8 12q12 6 23-3M13 21q5 2 10-1"/></svg>Scapula<span>Lab</span></div>
  <nav aria-label="Study mode"><button data-mode="practice">Form guide</button><button data-mode="research">Arm raises</button><button data-mode="atlas">Anatomy</button></nav>
- <button id="info" class="flat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v2"/></svg>Sources</button>
+ <div class="headerActions"><a id="openFull" class="flat embedOnly" href="./index.html" target="_blank" rel="noopener" title="Open full Scapula Lab">Full app ↗</a><button id="info" class="flat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v2"/></svg><span>Sources</span></button></div>
 </header>
 <main>
  <aside class="left">
@@ -40,6 +40,11 @@
   </div>
   <div id="viewport" tabindex="0" role="group" aria-label="Interactive anatomy model" aria-describedby="hint">
    <div id="loading" role="status">Preparing 3D view…</div>
+   <div class="mobileViewportTools" aria-label="Quick camera controls">
+    <button id="mobilePan" aria-pressed="false" title="Toggle drag to rotate or pan">Rotate</button>
+    <button id="mobileLayers" aria-pressed="false" title="Show or hide anatomy layers">Layers</button>
+    <button id="mobileReset" title="Reset camera" aria-label="Reset camera">↺</button>
+   </div>
    <svg id="leaders" aria-hidden="true"></svg><div id="pins" aria-hidden="true"></div>
    <div id="traceKey" hidden><i></i><span id="traceText"></span></div>
    <div class="sceneOptions"><button id="labels">Labels</button><button id="compare">Trace blade tip</button><button id="focus">Blade close-up</button></div>

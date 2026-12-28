@@ -23,7 +23,18 @@ const layerNames={
  ribs:['Ribs & spine','#ae9e83'],
  near:['Nearby muscles','#bd8a86']
 }
-let mode='practice',ex='plus',variant='good',trial='flx',load='01',side='right',running=false,loop=true,t=0,step=-1,token=0,view,active=exercises.plus,phases,last=0,duration,draw=true,ready=false,selected=-1,focusedMuscle=null,atlasCard='sa'
+const params=new URLSearchParams(location.search)
+const isEmbed=params.get('embed')==='1'
+if(isEmbed)document.documentElement.classList.add('embed')
+const validModes=new Set(['practice','research','atlas'])
+const validEx=new Set(Object.keys(exercises))
+const validTrials=new Set(Object.keys(studies))
+let mode=validModes.has(params.get('mode'))?params.get('mode'):'practice'
+let ex=validEx.has(params.get('ex'))?params.get('ex'):'plus'
+let variant=params.get('variant')==='comp'?'comp':'good'
+let trial=validTrials.has(params.get('trial'))?params.get('trial'):'flx'
+let load=params.get('load')==='21'?'21':'01'
+let side='right',running=false,loop=true,t=0,step=-1,token=0,view,active=exercises[ex],phases,last=0,duration,draw=true,ready=false,selected=-1,focusedMuscle=null,atlasCard='sa'
 let config={sa:true,blade:true,traps:false,rhomb:false,pmin:false,spost:false,arm:true,ribs:true,near:false,solverPaths:false,opacity:1}
 function rangeFill(e){e.style.setProperty('--val',100*(e.value-e.min)/(e.max-e.min)+'%')}
 function setPlay(on){
@@ -86,6 +97,14 @@ function matrix(){
 }
 function guide(){
  $('program').href='https://justinbstrong.github.io/workout/#'+active.workoutAnchor
+ const fullLink=$('openFull')
+ if(fullLink){
+  const u=new URL('./index.html',location.href)
+  u.searchParams.set('mode',mode)
+  if(mode==='practice')u.searchParams.set('ex',ex)
+  else if(mode==='research'){u.searchParams.set('trial',trial);u.searchParams.set('load',load)}
+  fullLink.href=u.toString()
+ }
  $('video').href=$('demo').href='https://us.physitrack.com/home-exercise-video/'+active.demo
  $('video').title=active.variant;$('variant').textContent=active.variant
  const isComp=variant==='comp'
@@ -202,6 +221,14 @@ async function start(preservePose=false){
  $('method').textContent=atlas?'Static adult anatomy (97 BodyParts3D meshes). Toggle posterior serratus, pec minor, or rhomboids/levator to compare.':lab?'8-slip fan spans OpenSim’s 3 serratus wrapping paths. Activations come from Belli et al. (2023) RMR with glenohumeral stability.':'8-slip fan spans OpenSim’s 3 rib-wrapped serratus paths. Use Anatomy for the full static human scan, and the linked video for whole-body form.'
  if(!atlas&&!lab)guide()
  if(atlas)renderAtlasGuide()
+ const fullLink=$('openFull')
+ if(fullLink){
+  const u=new URL('./index.html',location.href)
+  u.searchParams.set('mode',mode)
+  if(mode==='practice')u.searchParams.set('ex',ex)
+  else if(mode==='research'){u.searchParams.set('trial',trial);u.searchParams.set('load',load)}
+  fullLink.href=u.toString()
+ }
  const assetId=atlas?'anatomy':lab?trial+load:(ex+(variant==='comp'?'_comp':''))
  try{
   view.side=side;view.compare=!atlas
@@ -272,6 +299,26 @@ function init(){
  $('about').onclick=e=>{if(e.target===$('about'))$('about').close()}
  $('video').onclick=$('demo').onclick=()=>setPlay(false)
  $('layers').open=window.innerWidth>920
+ const mobLayers=$('mobileLayers')
+ if(mobLayers){
+  mobLayers.onclick=()=>{
+   const det=$('layers')
+   det.open=!det.open
+   pressed(mobLayers,det.open)
+   if(det.open)det.scrollIntoView({behavior:'smooth',block:'nearest'})
+  }
+  $('layers').addEventListener('toggle',()=>pressed(mobLayers,$('layers').open))
+ }
+ const mobPan=$('mobilePan')
+ if(mobPan){
+  mobPan.onclick=()=>{
+   const isPan=$('panMode').getAttribute('aria-pressed')==='true'
+   $(isPan?'rotateMode':'panMode').click()
+   pressed(mobPan,!isPan)
+   mobPan.textContent=!isPan?'Pan':'Rotate'
+  }
+ }
+ $('mobileReset')?.addEventListener('click',()=>$('resetView').click())
  $('expand').onclick=()=>{$('middle').classList.toggle('expanded');pressed($('expand'),$('middle').classList.contains('expanded'))}
  all('[data-mode]').forEach(e=>e.onclick=()=>{mode=e.dataset.mode;start()})
  all('[data-load]').forEach(e=>e.onclick=()=>{load=e.dataset.load;start()})
@@ -309,6 +356,22 @@ function init(){
   if(mode!=='atlas'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();choose(Math.min(1,Math.max(0,t+(e.key==='ArrowRight'?.012:-.012))))}
  })
  document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlay(false)})
- try{view=new Viewer();initCamera();start();requestAnimationFrame(render)}catch(err){guide();fail(err)}
+ window.addEventListener('message',e=>{
+  if(e.origin!==location.origin||!e.data||typeof e.data!=='object')return
+  if(e.data.type==='scapula-lab:select'){
+   let changed=false
+   if(validModes.has(e.data.mode)&&e.data.mode!==mode){mode=e.data.mode;changed=true}
+   if(validEx.has(e.data.ex)&&(e.data.ex!==ex||mode!=='practice')){
+    ex=e.data.ex;if(!e.data.mode)mode='practice';variant='good';changed=true
+   }
+   if(e.data.variant&&['good','comp'].includes(e.data.variant)&&e.data.variant!==variant){variant=e.data.variant;changed=true}
+   if(changed)start()
+  }else if(e.data.type==='scapula-lab:pause'){setPlay(false)}
+  else if(e.data.type==='scapula-lab:play'&&ready&&mode!=='atlas'){setPlay(true)}
+ })
+ if('serviceWorker' in navigator&&location.protocol==='https:'){
+  navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})
+ }
+ try{view=new Viewer();initCamera();start();requestAnimationFrame(render);if(isEmbed)window.parent?.postMessage({type:'scapula-lab:ready'},location.origin)}catch(err){guide();fail(err)}
 }
 init()

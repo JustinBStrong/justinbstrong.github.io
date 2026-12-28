@@ -499,8 +499,8 @@ export class Viewer{
   let width=this.atlas?.58:this.plus?.73:bid==='punch'?.8:bid==='wall'?.69:
    bid==='hug'?(side?.85:1.28):bid==='arnold'?.92:bid==='row'?.84:1.03
   if(this.close){width=.39;height=.39;if(this.plus&&this.viewKey==='back'){height=.265;width=.34}}
-  const half=Math.max(height*1.1,width*h/w)*.5
-  Object.assign(camera,{left:-half*w/h,right:half*w/h,top:half*.91,bottom:-half*1.09})
+  const half=Math.max(height*(w<560?.95:1.1),width*(w<560?.86:1)*h/w)*.5
+  Object.assign(camera,{left:-half*w/h,right:half*w/h,top:half*.94,bottom:-half*1.06})
   camera.updateProjectionMatrix();this.dirty=true
  }
  landmark(i){
